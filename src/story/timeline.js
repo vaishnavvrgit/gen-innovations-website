@@ -80,5 +80,6 @@ export function createStory(section) {
     b.addEventListener('click', (e) => { e.preventDefault(); api.goTo(Number(b.dataset.goto)); })
   );
   window.addEventListener('resize', () => scenes[3].resize?.());
+  api.intro = () => scenes[0].intro?.();
   return api;
 }

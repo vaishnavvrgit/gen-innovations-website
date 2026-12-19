@@ -54,6 +54,7 @@
         <article class="scene scene--village-dark" data-scene="1" aria-labelledby="s1-title">
           <div class="scene__media">
             <img class="scene__img" src="/images/village-dark.webp" srcset="/images/village-dark-sm.webp 1280w, /images/village-dark.webp 2560w" sizes="100vw" alt="Aerial night view of a village during a power cut" fetchpriority="high" />
+            <img class="scene__img s1-lights" src="/images/village-lit.webp" srcset="/images/village-lit-sm.webp 1280w, /images/village-lit.webp 2560w" sizes="100vw" alt="" aria-hidden="true" />
             <svg class="slice-svg s1-flicker" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
           </div>
           <div class="scene__shade"></div>
@@ -69,8 +70,11 @@
         <!-- Scene 2 : consult & plan -->
         <article class="scene scene--handshake" data-scene="2" aria-labelledby="s2-title">
           <div class="scene__media">
-            <img class="scene__img" src="/images/handshake.webp" srcset="/images/handshake-sm.webp 1280w, /images/handshake.webp 2560w" sizes="100vw" alt="A customer shakes hands with a Gen Innovations dealer while a second dealer stands beside them" />
-            <img class="scene__img hs-patch" src="/images/handshake.webp" srcset="/images/handshake-sm.webp 1280w, /images/handshake.webp 2560w" sizes="100vw" alt="" aria-hidden="true" />
+            <img class="scene__img" src="/images/handshake.webp" srcset="/images/handshake-sm.webp 1280w, /images/handshake.webp 2560w" sizes="100vw" alt="" />
+            <div class="hs-frame">
+              <img class="hs-photo" src="/images/handshake-photo.webp" alt="Two Gen Innovations dealers shake hands over a handover document in front of a generator" />
+              <img class="hs-photo hs-patch" src="/images/handshake-photo.webp" alt="" aria-hidden="true" />
+            </div>
           </div>
           <div class="scene__shade"></div>
           <div class="scene__copy">
@@ -83,8 +87,10 @@
         <!-- Scene 3 : safe delivery -->
         <article class="scene scene--delivery" data-scene="3" aria-labelledby="s3-title">
           <div class="scene__media">
-            <img class="scene__img" src="/images/delivery-road.webp" srcset="/images/delivery-road-sm.webp 1280w, /images/delivery-road.webp 2560w" sizes="100vw" alt="" />
-            <div class="slice-layer" data-art="delivery" role="img" aria-label="Two Gen Innovations delivery trucks drive along the road towards the village"></div>
+            <div class="dl-cam">
+              <img class="scene__img" src="/images/delivery-road.webp" srcset="/images/delivery-road-sm.webp 1280w, /images/delivery-road.webp 2560w" sizes="100vw" alt="" />
+              <div class="slice-layer" data-art="delivery" role="img" aria-label="Two Gen Innovations delivery trucks drive along the road towards the village"></div>
+            </div>
           </div>
           <div class="scene__shade"></div>
           <div class="scene__copy">

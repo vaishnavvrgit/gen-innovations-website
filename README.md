@@ -3,9 +3,9 @@
 A single pinned, full-screen story (GSAP + ScrollTrigger) that travels through five
 scenes as you scroll, and reverses naturally when you scroll back up:
 
-1. **Village power cut** – top-down aerial village at night, slow drone push-in
-2. **Consult & plan** – photo of a customer and two dealers; the clasped hands bob with the scroll, golden pulse rings
-3. **Safe delivery** – two branded trucks drive along the road to the village, golden energy trail, rolling wheels
+1. **Village power cut** – top-down aerial village: a few lights are still on, they flicker and cut out, then a slow drone push-in in darkness
+2. **Consult & plan** – the real Gen Innovations dealers; their clasped hands bob with the scroll, golden pulse rings
+3. **Safe delivery** – medium-long tracking shot of two branded trucks on the road, golden energy trail, rolling wheels
 4. **Expert installation** – commercial generator reveal with a golden light sweep, two counter-rotating rings, sparks
 5. **Lights on** – the *same* village plate and camera; golden light spreads out from the village square
 
@@ -67,7 +67,7 @@ are animated on top.
 To use your own photos, replace the files in `public/images/` (keep the names, 16:9,
 2560×1440 plus a 1280×720 `-sm` copy) and update the matching points in
 `src/data/layout.json` (1920×1080 coordinates): `delivery.road.points` (truck path),
-`handshake.hand`, `install.ringCenter` / `spark` / `logo`, `village.center` (where the light spreads from).
+`handshake.hand` (in the dealer photo's pixels), `install.ringCenter` / `spark` / `logo`, `village.center` (where the light spreads from).
 Ready-made AI image prompts are in `docs/photo-prompts.md`. The original illustrated plates can
 be regenerated with `npm run generate:art` (written to `art-painted/`).
 

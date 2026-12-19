@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 
-document.documentElement.classList.add('js-story');
+document.documentElement.classList.add('js-story', 'js-intro');
 document.getElementById('year').textContent = new Date().getFullYear();
 
 const loader = document.getElementById('loader');
@@ -21,7 +21,7 @@ const story = document.getElementById('home');
 async function boot() {
   const imgs = [...story.querySelectorAll('img')];
   await preloadImages(imgs, (p) => (bar.style.width = `${Math.round(p * 100)}%`));
-  createStory(story);
+  const storyApi = createStory(story);
   nav();
   stats();
   enquiryForm(document.getElementById('enquiryForm'));
@@ -31,5 +31,6 @@ async function boot() {
     document.querySelector(location.hash)?.scrollIntoView();
   }
   loader.classList.add('is-done');
+  storyApi.intro?.();
 }
 boot();

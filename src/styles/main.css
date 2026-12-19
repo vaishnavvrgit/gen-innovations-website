@@ -166,12 +166,26 @@ a { color: inherit; }
 .chip__icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(255, 201, 40, 0.6); color: var(--gold); position: relative; }
 .chip__icon::after { content: ''; position: absolute; width: 60%; height: 2px; background: var(--gold); transform: rotate(-45deg); }
 
-/* scene 2: feathered copy of the hands that moves with the scroll */
+/* scene 1: lights still on for a moment before the power cuts */
+.s1-lights { opacity: 0; }
+.js-intro .s1-lights { opacity: 0.85; }
+
+/* scene 2: the dealers' photo, framed over a blurred copy of itself */
+.hs-frame {
+  position: absolute; right: 15vw; bottom: 0; height: calc(100% - var(--nav-h) + 10px); aspect-ratio: 828 / 1740;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%);
+}
+.hs-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.hs-frame > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+/* feathered copy of the clasped hands that moves with the scroll */
 .hs-patch {
-  -webkit-mask-image: radial-gradient(circle at var(--hx, 63%) var(--hy, 62%), #000 calc(var(--hr, 120px) * 0.55), transparent var(--hr, 120px));
-  mask-image: radial-gradient(circle at var(--hx, 63%) var(--hy, 62%), #000 calc(var(--hr, 120px) * 0.55), transparent var(--hr, 120px));
+  -webkit-mask-image: radial-gradient(ellipse 17% 8.5% at 24.8% 41.5%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 17% 8.5% at 24.8% 41.5%, #000 55%, transparent 100%);
   will-change: transform;
 }
+/* scene 3: camera rig that follows the trucks */
+.dl-cam { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
 
 /* figures (scenes 2 & 4) */
 .figure { position: absolute; pointer-events: none; }
@@ -307,9 +321,8 @@ a { color: inherit; }
   /* photo plates keep their 16:9 frame on tall screens: the delivery camera pans
      with the trucks (JS); handshake and generator are framed on their subject */
   .scene--delivery .scene__media,
-  .scene--handshake .scene__media,
   .scene--install .scene__media { right: auto; width: calc(100vh * 16 / 9); width: calc(100svh * 16 / 9); }
-  .scene--handshake .scene__media { top: -12vh; bottom: auto; height: 100vh; height: 100svh; left: calc(50% - 100vh * 16 / 9 * 0.6); left: calc(50% - 100svh * 16 / 9 * 0.6); }
+  .hs-frame { right: 50%; transform: translateX(50%); top: calc(var(--nav-h) - 6px); bottom: auto; height: 60vh; height: 60svh; }
   .scene--install .scene__media { left: calc(50% - 100vh * 16 / 9 * 0.74); left: calc(50% - 100svh * 16 / 9 * 0.74); }
 }
 @media (max-height: 560px) and (orientation: landscape) {

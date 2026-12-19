@@ -21,18 +21,26 @@ export function delivery(scene) {
     const p = road.getPointAtLength(d);
     const q = road.getPointAtLength(Math.min(L, d + 2));
     const a = (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI;
-    g.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${a}) scale(.46)`);
+    g.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${a}) scale(.56)`);
   };
 
-  // On portrait screens the plate is wider than the viewport, so the camera
-  // pans sideways to follow the lead truck.
+  // Medium-long shot: a camera rig zooms in on the convoy and follows the lead
+  // truck, so the Gen Innovations branding on the roofs is readable.
+  const cam = scene.querySelector('.dl-cam');
   const portrait = window.matchMedia('(max-aspect-ratio: 4/5), (max-width: 640px)');
   function track(lead) {
-    if (!portrait.matches) { gsap.set(media, { x: 0 }); return; }
-    const vw = scene.clientWidth, mw = media.offsetWidth;
+    const Z = portrait.matches ? 1.45 : 1.9;
+    const mw = media.offsetWidth, mh = media.offsetHeight;
+    const vw = scene.clientWidth, vh = scene.clientHeight;
     const p = road.getPointAtLength(Math.max(0, Math.min(L, lead * L)));
-    const x = vw / 2 - (p.x / 1920) * mw;
-    gsap.set(media, { x: Math.min(0, Math.max(vw - mw, x)) });
+    const s = Math.max(mw / 1920, mh / 1080);              // svg slice scale inside the media box
+    const px = mw / 2 + (p.x - 960) * s, py = mh / 2 + (p.y - 540) * s;
+    const ox = media.offsetLeft, oy = media.offsetTop;
+    let tx = vw * 0.58 - ox - Z * px;                     // keep the convoy right of the copy
+    let ty = vh * 0.5 - oy - Z * py;
+    tx = Math.min(-ox, Math.max(vw - ox - Z * mw, tx));
+    ty = Math.min(-oy, Math.max(vh - oy - Z * mh, ty));
+    cam.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${Z})`;
   }
   let lastV = 0;
   window.addEventListener('resize', () => render(lastV));
@@ -41,7 +49,7 @@ export function delivery(scene) {
   function render(v) {
     lastV = v;
     const lead = 0.08 + v * 0.72;          // fraction of the road, slow and steady
-    track(lead - 0.03);
+    track(lead - 0.035);
     place(trucks[0], lead);
     place(trucks[1], lead - 0.07);
     const off = L * (1 - lead);

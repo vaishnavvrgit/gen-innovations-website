@@ -5,14 +5,14 @@ Takes free-to-use photos (Pexels licence, see docs/photo-credits.md), crops them
 16:9 and grades them into the site's navy-and-gold night look:
 
   village-dark.webp / village-lit.webp   one aerial photo, two gradings (same frame)
-  handshake.webp                         three people, handshake
+  handshake-photo.webp / handshake.webp the client's dealer photo + blurred backdrop
   delivery-road.webp                     aerial road (trucks are animated on top)
   install-bg.webp                        commercial generator (mirrored, gold canopy)
 
 Usage:
   python3 scripts/build_photo_plates.py SOURCE_DIR
 SOURCE_DIR must contain the original downloads named by Pexels id:
-  19762303.jpg  6285086.jpg  34295540.jpg  5693845.jpg
+  19762303.jpg  34295540.jpg  5693845.jpg  dealers.png (client photo)
 """
 import os, sys
 import numpy as np
@@ -169,5 +169,39 @@ def install():
     save(out, "install-bg")
 
 
+# ---------------------------------------------------------------- dealers (client photo)
+def dealers():
+    """Scene 2: the real Gen Innovations dealers (client-supplied photo).
+    Writes handshake-photo.webp (portrait, graded) and handshake.webp
+    (16:9 blurred backdrop made from the same photo)."""
+    from PIL import ImageFilter
+    src = Image.open(os.path.join(SRC, "dealers.png")).convert("RGB")
+    w, h = src.size
+    big = src.resize((w * 2, h * 2), Image.LANCZOS).filter(ImageFilter.UnsharpMask(radius=2, percent=70, threshold=2))
+    a = np.asarray(big, np.float32) / 255
+    s_ = sat(a)
+    a = np.clip((a - 0.04) * 1.12, 0, 1)
+    neutral = np.clip(1 - s_ * 4, 0, 1)[..., None] * 0.22
+    a = a * (1 - neutral) + (lum(a)[..., None] * np.array([0.55, 0.7, 1.0]) + NAVY) * neutral
+    a = a * np.array([1.02, 1.0, 1.03])
+    img = Image.fromarray((np.clip(a, 0, 1) * 255).astype(np.uint8))
+    img.save(os.path.join(OUT, "handshake-photo.webp"), "WEBP", quality=88, method=6)
+    print("wrote handshake-photo", img.size)
+    # backdrop: the same scene, enlarged, blurred and graded to navy
+    bw, bh = 1280, 720
+    sc = max(bw / w, bh / h)
+    bg = src.resize((int(w * sc), int(h * sc)), Image.LANCZOS)
+    top = int((bg.height - bh) * 0.35)
+    bg = bg.crop(((bg.width - bw) // 2, top, (bg.width - bw) // 2 + bw, top + bh)).filter(ImageFilter.GaussianBlur(28))
+    b = np.asarray(bg, np.float32) / 255
+    b = night(b, darkness=0.55, gamma=1.2, tint=(0.6, 0.75, 1.0), navy=0.6, desat=0.4)
+    bimg = Image.fromarray((np.clip(b, 0, 1) * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC)
+    bimg.save(os.path.join(OUT, "handshake.webp"), "WEBP", quality=80, method=6)
+    bimg.resize((W // 2, H // 2)).save(os.path.join(OUT, "handshake-sm.webp"), "WEBP", quality=80, method=6)
+    print("wrote handshake backdrop")
+
+
 if __name__ == "__main__":
-    village(); handshake(); delivery(); install()
+    which = sys.argv[2:] or ["village", "dealers", "delivery", "install"]
+    for name in which:
+        globals()[name]()
