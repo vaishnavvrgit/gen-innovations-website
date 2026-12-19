@@ -59,7 +59,7 @@ transitions overlap the boundaries. The total scroll length is `window.innerHeig
 
 The plates are procedurally painted so that scenes 1 and 5 match pixel-for-pixel. To use real
 or AI-generated photos instead, replace the files in `public/images/` (keep the names, 16:9,
-2560×1440 plus a 1280×720 `-sm` copy). For scenes 1 and 5 the dark and lit photos **must** share the
+2560×1440 plus a 1280×720 `-sm` copy). For scenes 1 and 5 the dark and lit photos **must** share the Ready-made AI prompts for all five scenes are in `docs/photo-prompts.md`.
 same framing. If you change the delivery photo, update `delivery.road` in `src/data/layout.json`
 (1920×1080 coordinates) so the trucks follow your road. Regenerate the painted plates with
 `npm run generate:art`.
