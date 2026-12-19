@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gen Innovations | Power That Keeps Life Moving</title>
+  <meta name="claude:search" content="A cinematic scroll-driven website for a generator company. Scrolling plays a five-scene story: a dark aerial village during a power cut, a dealer handshake, delivery trucks on a village road, a generator installation with rotating golden rings, and the same village lighting up. Navy and gold corporate design with a glowing energy line and stage indicators." />
+  <meta name="description" content="Gen Innovations: generator sales, commercial generator solutions, delivery, installation and power backup services." />
+  <meta name="theme-color" content="#061A36" />
+  <link rel="icon" type="image/png" href="/brand/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- scene 1 is the first thing visitors see: fetch it first -->
+  <link rel="preload" as="image" href="/images/village-dark.webp" imagesrcset="/images/village-dark-sm.webp 1280w, /images/village-dark.webp 2560w" imagesizes="100vw" fetchpriority="high" />
+  
+</head>
+<body>
+  <a class="skip-link" href="#generators">Skip the story</a>
+
+  <!-- ================= LOADER ================= -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <img src="/brand/logo-mark-gold.png" alt="" class="loader__mark" />
+    <div class="loader__bar"><span id="loaderBar"></span></div>
+  </div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav__brand" aria-label="Gen Innovations home">
+      <img src="/brand/logo-mark-white.png" alt="" width="34" height="42" />
+      <span>GEN<br />INNOVATIONS</span>
+    </a>
+    <nav class="nav__menu" id="navMenu" aria-label="Main">
+      <a href="#home" class="is-active">Home</a>
+      <a href="#generators">Generators</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#dealers">Dealers</a>
+      <a href="#service">Service &amp; Support</a>
+      <a href="#about">About Us</a>
+      <a href="#enquire" class="btn btn--gold nav__cta-mobile">Enquire Now</a>
+    </nav>
+    <a href="#enquire" class="btn btn--gold nav__cta">Enquire Now <span aria-hidden="true">→</span></a>
+    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ================= CINEMATIC STORY ================= -->
+    <section class="story" id="home" aria-label="The Gen Innovations story">
+      <div class="story__stage" id="stage">
+
+        <!-- Scene 1 : village blackout -->
+        <article class="scene scene--village-dark" data-scene="1" aria-labelledby="s1-title">
+          <div class="scene__media">
+            <img class="scene__img" src="/images/village-dark.webp" srcset="/images/village-dark-sm.webp 1280w, /images/village-dark.webp 2560w" sizes="100vw" alt="Aerial night view of a village during a power cut" fetchpriority="high" />
+            <svg class="slice-svg s1-flicker" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+          </div>
+          <div class="scene__shade"></div>
+          <div class="scene__copy">
+            <p class="eyebrow">Gen Innovations</p>
+            <h1 id="s1-title" class="title"><span class="line">Power that</span> <span class="line gold">keeps life moving</span></h1>
+            <p class="lede">Reliable generator solutions for communities, homes and businesses.</p>
+            <div class="chip"><span class="chip__icon" aria-hidden="true">⚡︎</span><span><strong>Power outage</strong><br />The village goes dim as the power cuts off.</span></div>
+            <a href="#" class="btn btn--gold" data-goto="1">Start the journey <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <!-- Scene 2 : consult & plan -->
+        <article class="scene scene--handshake" data-scene="2" aria-labelledby="s2-title">
+          <div class="scene__media">
+            <img class="scene__img" src="/images/handshake-bg.webp" srcset="/images/handshake-bg-sm.webp 1280w, /images/handshake-bg.webp 2560w" sizes="100vw" alt="" />
+            <div class="figure figure--handshake" data-art="handshake" role="img" aria-label="A customer shakes hands with a Gen Innovations dealer while a second dealer stands beside them"></div>
+          </div>
+          <div class="scene__shade"></div>
+          <div class="scene__copy">
+            <p class="eyebrow"><span class="eyebrow__num">02</span> Consult &amp; plan</p>
+            <h2 id="s2-title" class="title"><span class="line">Consult</span> <span class="line gold">&amp; plan</span></h2>
+            <p class="lede">Our dealers understand your needs and recommend the right generator solution.</p>
+          </div>
+        </article>
+
+        <!-- Scene 3 : safe delivery -->
+        <article class="scene scene--delivery" data-scene="3" aria-labelledby="s3-title">
+          <div class="scene__media">
+            <img class="scene__img" src="/images/delivery-road.webp" srcset="/images/delivery-road-sm.webp 1280w, /images/delivery-road.webp 2560w" sizes="100vw" alt="" />
+            <div class="slice-layer" data-art="delivery" role="img" aria-label="Two Gen Innovations delivery trucks drive along the road towards the village"></div>
+          </div>
+          <div class="scene__shade"></div>
+          <div class="scene__copy">
+            <p class="eyebrow"><span class="eyebrow__num">03</span> Delivery</p>
+            <h2 id="s3-title" class="title"><span class="line">Safe</span> <span class="line gold">delivery</span></h2>
+            <p class="lede">We deliver the generator to your location, on time and with care.</p>
+          </div>
+        </article>
+
+        <!-- Scene 4 : expert installation -->
+        <article class="scene scene--install" data-scene="4" aria-labelledby="s4-title">
+          <div class="scene__media">
+            <img class="scene__img" src="/images/install-bg.webp" srcset="/images/install-bg-sm.webp 1280w, /images/install-bg.webp 2560w" sizes="100vw" alt="" />
+            <div class="figure figure--generator" data-art="generator" role="img" aria-label="Two technicians install a large Gen Innovations standby generator"></div>
+            <canvas class="sparks" aria-hidden="true"></canvas>
+          </div>
+          <div class="scene__shade"></div>
+          <div class="scene__copy">
+            <p class="eyebrow"><span class="eyebrow__num">04</span> Installation</p>
+            <h2 id="s4-title" class="title"><span class="line">Expert</span> <span class="line gold">installation</span></h2>
+            <p class="lede">Our trained technicians install and set up your generator for reliable performance.</p>
+          </div>
+        </article>
+
+        <!-- Scene 5 : lights on (same village, same camera) -->
+        <article class="scene scene--village-lit" data-scene="5" aria-labelledby="s5-title">
+          <div class="scene__media">
+            <img class="scene__img" src="/images/village-dark.webp" srcset="/images/village-dark-sm.webp 1280w, /images/village-dark.webp 2560w" sizes="100vw" alt="" />
+            <img class="scene__img scene__img--lit" src="/images/village-lit.webp" srcset="/images/village-lit-sm.webp 1280w, /images/village-lit.webp 2560w" sizes="100vw" alt="The same village from above, now glowing with warm golden lights" />
+            <svg class="slice-svg s5-wave" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><filter id="waveGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+              <circle class="wave wave--glow" cx="1000" cy="520" r="10" fill="none" stroke="#FFC928" stroke-width="40" filter="url(#waveGlow)"/>
+              <circle class="wave wave--line" cx="1000" cy="520" r="10" fill="none" stroke="#FFE7A0" stroke-width="3"/>
+            </svg>
+          </div>
+          <div class="scene__shade"></div>
+          <div class="scene__copy">
+            <p class="eyebrow"><span class="eyebrow__num">05</span> Power on</p>
+            <h2 id="s5-title" class="title"><span class="line">A brighter,</span> <span class="line gold">stronger village</span></h2>
+            <p class="lede">With a reliable Gen Innovations generator, the village comes back to life: brighter, safer and always connected.</p>
+            <a href="#enquire" class="btn btn--gold">Power your community <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+
+        <!-- golden energy line connecting the scenes -->
+        <div class="energy" aria-hidden="true">
+          <svg class="energy__svg" viewBox="0 0 120 1000" preserveAspectRatio="none">
+            <path class="energy__track" d="" />
+            <path class="energy__glow" d="" />
+            <path class="energy__line" d="" />
+          </svg>
+          <span class="energy__head"></span>
+          <span class="energy__node"></span><span class="energy__node"></span><span class="energy__node"></span><span class="energy__node"></span><span class="energy__node"></span>
+        </div>
+
+        <!-- story stage indicators -->
+        <ol class="stages" aria-label="Story progress">
+          <li><button data-goto="0"><span class="stages__dot"></span><span class="stages__label">Power outage</span></button></li>
+          <li><button data-goto="1"><span class="stages__dot"></span><span class="stages__label">Consult &amp; plan</span></button></li>
+          <li><button data-goto="2"><span class="stages__dot"></span><span class="stages__label">Delivery</span></button></li>
+          <li><button data-goto="3"><span class="stages__dot"></span><span class="stages__label">Installation</span></button></li>
+          <li><button data-goto="4"><span class="stages__dot"></span><span class="stages__label">Power on</span></button></li>
+        </ol>
+
+        <div class="scroll-hint" aria-hidden="true"><span class="scroll-hint__mouse"></span>Scroll to see the journey</div>
+        <div class="story__progress" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- ================= GENERATORS ================= -->
+    <section class="section" id="generators">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Generators</p>
+          <h2 class="section__title">The right power, <span class="gold">at every scale</span></h2>
+          <p class="section__lede">Diesel and gas generator sets for homes, shops, hospitals, factories and whole communities.</p>
+        </header>
+        <div class="cards">
+          <article class="card">
+            <span class="card__tag">5 – 30 kVA</span>
+            <h3>Residential &amp; small business</h3>
+            <p>Silent canopy sets for homes, clinics and shops. Quiet, compact, auto-start on power failure.</p>
+          </article>
+          <article class="card card--featured">
+            <span class="card__tag">40 – 500 kVA</span>
+            <h3>Commercial standby</h3>
+            <p>Weatherproof standby generators for offices, schools, hotels, apartments and village grids.</p>
+          </article>
+          <article class="card">
+            <span class="card__tag">500 kVA – 2 MVA</span>
+            <h3>Industrial &amp; prime power</h3>
+            <p>Heavy-duty sets with synchronising panels for factories, data rooms and continuous operation.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SOLUTIONS ================= -->
+    <section class="section section--alt" id="solutions">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Solutions</p>
+          <h2 class="section__title">From the first call <span class="gold">to the first light</span></h2>
+          <p class="section__lede">One partner for the whole journey you just scrolled through.</p>
+        </div>
+        <ol class="steps">
+          <li><strong>Site survey &amp; load planning</strong><span>We measure your load and recommend the right capacity.</span></li>
+          <li><strong>Supply &amp; financing</strong><span>Genuine sets from leading engines, with flexible payment options.</span></li>
+          <li><strong>Delivery &amp; installation</strong><span>Transport, civil base, cabling, ATS panels and commissioning.</span></li>
+          <li><strong>AMC &amp; rental backup</strong><span>Annual maintenance contracts and rental units while we service yours.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ================= DEALERS ================= -->
+    <section class="section" id="dealers">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Dealers</p>
+          <h2 class="section__title">A dealer network <span class="gold">close to you</span></h2>
+        </header>
+        <div class="stats">
+          <div class="stat"><strong data-count="120">120</strong><span>+ dealer partners</span></div>
+          <div class="stat"><strong data-count="4800">4800</strong><span>+ generators installed</span></div>
+          <div class="stat"><strong data-count="24">24</strong><span>/7 service response</span></div>
+          <div class="stat"><strong data-count="98">98</strong><span>% on-time delivery</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVICE ================= -->
+    <section class="section section--alt" id="service">
+      <div class="container">
+        <header class="section__head">
+          <p class="eyebrow">Service &amp; support</p>
+          <h2 class="section__title">Power that <span class="gold">stays on</span></h2>
+        </header>
+        <div class="cards cards--4">
+          <article class="card"><h3>Preventive maintenance</h3><p>Scheduled checks, oil and filter changes, load-bank testing.</p></article>
+          <article class="card"><h3>Breakdown support</h3><p>Rapid-response technicians across our service area.</p></article>
+          <article class="card"><h3>Genuine spares</h3><p>Original parts stocked by our dealers for fast replacement.</p></article>
+          <article class="card"><h3>Remote monitoring</h3><p>Fuel, run-hours and alarms sent straight to your phone.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section" id="about">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">About us</p>
+          <h2 class="section__title">Powering <span class="gold">life's journey</span></h2>
+        </div>
+        <div class="about__text">
+          <p>Gen Innovations supplies, delivers, installs and maintains generators for homes, businesses and entire communities. We believe a power cut should never stop a family, a classroom or a business.</p>
+          <p>Our trained dealers and technicians handle everything from the first consultation to the moment the lights come back on.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ENQUIRE ================= -->
+    <section class="section section--enquire" id="enquire">
+      <div class="container split">
+        <div>
+          <p class="eyebrow">Enquire now</p>
+          <h2 class="section__title">Tell us what <span class="gold">you need to power</span></h2>
+          <p class="section__lede">A Gen Innovations dealer will call you back with a recommendation.</p>
+        </div>
+        <form class="form" name="enquiry" method="POST" data-netlify="true" netlify-honeypot="company-website" id="enquiryForm">
+          <input type="hidden" name="form-name" value="enquiry" />
+          <p class="hidden"><label>Leave empty <input name="company-website" /></label></p>
+          <label>Name<input name="name" required autocomplete="name" /></label>
+          <label>Phone<input name="phone" type="tel" required autocomplete="tel" /></label>
+          <label>Location<input name="location" autocomplete="address-level2" /></label>
+          <label>Requirement
+            <select name="requirement">
+              <option>Home / small business (5–30 kVA)</option>
+              <option>Commercial standby (40–500 kVA)</option>
+              <option>Industrial (500 kVA+)</option>
+              <option>Service / AMC</option>
+            </select>
+          </label>
+          <label class="form__full">Message<textarea name="message" rows="3"></textarea></label>
+          <button class="btn btn--gold form__full" type="submit">Send enquiry <span aria-hidden="true">→</span></button>
+          <p class="form__status form__full" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#home" class="nav__brand"><img src="/brand/logo-mark-gold.png" alt="" width="30" height="37" /><span>GEN<br />INNOVATIONS</span></a>
+      <p>© <span id="year"></span> Gen Innovations. Powering life's journey.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
