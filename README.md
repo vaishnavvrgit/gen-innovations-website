@@ -5,8 +5,8 @@ scenes as you scroll, and reverses naturally when you scroll back up:
 
 1. **Village power cut** – top-down aerial village: a few lights are still on, they flicker and cut out, then a slow drone push-in in darkness
 2. **Consult & plan** – the real Gen Innovations dealers; their clasped hands bob with the scroll, golden pulse rings
-3. **Safe delivery** – medium-long tracking shot of two branded trucks on the road, golden energy trail, rolling wheels
-4. **Expert installation** – commercial generator reveal with a golden light sweep, two counter-rotating rings, sparks
+3. **Safe delivery** – the client's reference shot: both branded trucks drive towards the camera with the scroll, golden energy trail along the road
+4. **Expert installation** – the client's reference shot: the kneeling technician's spanner turns with the scroll, sparks at the control panel, golden light sweep, two counter-rotating rings
 5. **Lights on** – the *same* village plate and camera; golden light spreads out from the village square
 
 A glowing golden energy line links the scenes, and stage indicators on the right show (and jump to) the current stage.
@@ -39,7 +39,7 @@ src/main.js                boot: preload images, build story, nav, form
 src/story/timeline.js      master pinned + scrubbed timeline, reduced-motion fallback
 src/story/helpers.js       shared helpers (copy reveals, coordinate mapping)
 src/scenes/*.js            one module per scene: villageDark, handshake, delivery, install, villageLit
-src/art/*.js               inline SVG artwork (people, trucks, generator, rings)
+src/art/*.js               inline SVG overlays (pulse, trail, spanner, rings)
 src/components/*.js        energy line, stage indicators, navigation, preloader, form, stats
 src/styles/main.css        all styling + responsive + reduced-motion rules
 src/data/layout.json       shared layout (roads, village centre, truck path) used by art + JS
@@ -61,13 +61,14 @@ transitions overlap the boundaries. The total scroll length is `window.innerHeig
 The scenes use free Pexels photos, graded into the navy-and-gold night look by
 `scripts/build_photo_plates.py` (credits and rebuild steps: `docs/photo-credits.md`).
 Scenes 1 and 5 are two gradings of **one** aerial photo, so the village, framing and camera
-angle match exactly. The trucks, trail, rings, sparks, light spread and generator branding
-are animated on top.
+angle match exactly. Scenes 3 and 4 use the client's own reference shots (`scripts/build_reference_plates.py`).
+The trucks, trail, spanner, rings, sparks and light spread are animated on top.
 
 To use your own photos, replace the files in `public/images/` (keep the names, 16:9,
 2560×1440 plus a 1280×720 `-sm` copy) and update the matching points in
-`src/data/layout.json` (1920×1080 coordinates): `delivery.road.points` (truck path),
-`handshake.hand` (in the dealer photo's pixels), `install.ringCenter` / `spark` / `logo`, `village.center` (where the light spreads from).
+`src/data/layout.json` (1920×1080 coordinates): `handshake.hand` (in the dealer photo's pixels) and
+`village.center` (where the light spreads from). Scene 3 and 4 points (truck boxes, spanner, sparks, rings) are in
+`src/data/reference.json`, in the pixels of the band images.
 Ready-made AI image prompts are in `docs/photo-prompts.md`. The original illustrated plates can
 be regenerated with `npm run generate:art` (written to `art-painted/`).
 
@@ -76,4 +77,4 @@ be regenerated with `npm run generate:art` (written to `art-painted/`).
 - `prefers-reduced-motion: reduce` → no pinning or scrubbing; the scenes are shown as calm stacked sections in their final states.
 - All scene images are preloaded and decoded before the story starts (no flicker); mobile gets 1280px plates via `srcset`.
 - Animations use transforms, opacity, clip-path and SVG attributes; sparks are drawn on a canvas as a pure function of scroll, so they replay backwards too.
-- On portrait phones the copy moves to the bottom and the delivery camera pans to follow the trucks.
+- On portrait phones the copy moves to the bottom and the delivery and installation shots are framed on their subject above it.
