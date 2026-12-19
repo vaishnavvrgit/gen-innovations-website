@@ -25,14 +25,14 @@ export function deliveryBandSVG() {
     <path class="dl-chevrons" d="${DL_ROAD}" fill="none" stroke="#FFF3C4" stroke-width="2.4" stroke-dasharray="2 34" stroke-linecap="round" opacity=".9"/>
   </g>
   <g class="dl-truck" id="dlTruckB">
-    <image href="/images/truck-b.png" ${box(b)} preserveAspectRatio="none"/>
+    <image href="${import.meta.env.BASE_URL}images/truck-b.png" ${box(b)} preserveAspectRatio="none"/>
     <g class="dl-lamps" style="mix-blend-mode:screen">
       <circle cx="${b[0] + 13}" cy="${b[1] + 122}" r="24" fill="url(#dlLamp)"/>
       <circle cx="${b[0] + 99}" cy="${b[1] + 122}" r="24" fill="url(#dlLamp)"/>
     </g>
   </g>
   <g class="dl-truck" id="dlTruckA">
-    <image href="/images/truck-a.png" ${box(a)} preserveAspectRatio="none"/>
+    <image href="${import.meta.env.BASE_URL}images/truck-a.png" ${box(a)} preserveAspectRatio="none"/>
     <g class="dl-lamps" style="mix-blend-mode:screen">
       <circle cx="${a[0] + 19}" cy="${a[1] + 238}" r="44" fill="url(#dlLamp)"/>
       <circle cx="${a[0] + 189}" cy="${a[1] + 238}" r="44" fill="url(#dlLamp)"/>
