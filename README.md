@@ -4,9 +4,9 @@ A single pinned, full-screen story (GSAP + ScrollTrigger) that travels through f
 scenes as you scroll, and reverses naturally when you scroll back up:
 
 1. **Village power cut** – top-down aerial village at night, slow drone push-in
-2. **Consult & plan** – customer + two dealers; the handshake bobs with the scroll, golden pulse rings
+2. **Consult & plan** – photo of a customer and two dealers; the clasped hands bob with the scroll, golden pulse rings
 3. **Safe delivery** – two branded trucks drive along the road to the village, golden energy trail, rolling wheels
-4. **Expert installation** – generator lowered by crane, technicians, two counter-rotating rings, sparks
+4. **Expert installation** – commercial generator reveal with a golden light sweep, two counter-rotating rings, sparks
 5. **Lights on** – the *same* village plate and camera; golden light spreads out from the village square
 
 A glowing golden energy line links the scenes, and stage indicators on the right show (and jump to) the current stage.
@@ -43,9 +43,10 @@ src/art/*.js               inline SVG artwork (people, trucks, generator, rings)
 src/components/*.js        energy line, stage indicators, navigation, preloader, form, stats
 src/styles/main.css        all styling + responsive + reduced-motion rules
 src/data/layout.json       shared layout (roads, village centre, truck path) used by art + JS
-public/images/*.webp       scene plates (desktop 2560px + "-sm" 1280px for mobile)
+public/images/*.webp       graded photo plates (desktop 2560px + "-sm" 1280px for mobile)
 public/brand/*.png         logo variants generated from the supplied logo
-scripts/generate_scenes.py procedural generator for the scene plates (Python 3 + Pillow + NumPy)
+scripts/build_photo_plates.py  crops + grades the Pexels photos into the scene plates
+scripts/generate_scenes.py procedural illustrated plates (previous version, optional)
 scripts/make_logo.py       turns the supplied logo into transparent white / navy / gold PNGs
 ```
 
@@ -55,16 +56,20 @@ Each scene occupies 2 units of timeline time (`SCENE_SPAN` in `src/story/timelin
 transitions overlap the boundaries. The total scroll length is `window.innerHeight * 6.5`
 – raise it for a slower story, lower it for a faster one. `scrub: 0.9` adds smoothing.
 
-### Swapping in photography
+### Scene photography
 
-The plates are procedurally painted so that scenes 1 and 5 match pixel-for-pixel. To use real
-or AI-generated photos instead, replace the files in `public/images/` (keep the names, 16:9,
-2560×1440 plus a 1280×720 `-sm` copy). For scenes 1 and 5 the dark and lit photos **must** share the
-same framing. If you change the delivery photo, update `delivery.road` in `src/data/layout.json`
-(1920×1080 coordinates) so the trucks follow your road. Regenerate the painted plates with
-`npm run generate:art`.
+The scenes use free Pexels photos, graded into the navy-and-gold night look by
+`scripts/build_photo_plates.py` (credits and rebuild steps: `docs/photo-credits.md`).
+Scenes 1 and 5 are two gradings of **one** aerial photo, so the village, framing and camera
+angle match exactly. The trucks, trail, rings, sparks, light spread and generator branding
+are animated on top.
 
-Ready-made AI image prompts for all five scenes are in `docs/photo-prompts.md`.
+To use your own photos, replace the files in `public/images/` (keep the names, 16:9,
+2560×1440 plus a 1280×720 `-sm` copy) and update the matching points in
+`src/data/layout.json` (1920×1080 coordinates): `delivery.road.points` (truck path),
+`handshake.hand`, `install.ringCenter` / `spark` / `logo`, `village.center` (where the light spreads from).
+Ready-made AI image prompts are in `docs/photo-prompts.md`. The original illustrated plates can
+be regenerated with `npm run generate:art` (written to `art-painted/`).
 
 ## Accessibility & performance
 

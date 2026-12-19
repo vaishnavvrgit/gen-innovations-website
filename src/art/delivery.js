@@ -4,9 +4,14 @@
 import layout from '../data/layout.json';
 
 export function roadPathD() {
-  const segs = layout.delivery.road.segments;
-  let d = `M${segs[0][0][0]} ${segs[0][0][1]}`;
-  for (const [, c1, c2, p1] of segs) d += ` C${c1[0]} ${c1[1]} ${c2[0]} ${c2[1]} ${p1[0]} ${p1[1]}`;
+  const P = layout.delivery.road.points;
+  let d = `M${P[0][0]} ${P[0][1]}`;
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += ` C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0]} ${p2[1]}`;
+  }
   return d;
 }
 
@@ -64,9 +69,9 @@ export function deliverySVG() {
   </defs>
   <path class="dl-road" d="${roadPathD()}" fill="none" stroke="none"/>
   <!-- golden energy trail along the road -->
-  <path class="dl-trail-glow" d="${roadPathD()}" fill="none" stroke="#FFC928" stroke-width="26" stroke-linecap="round" opacity=".45" filter="url(#dlGlow)"/>
+  <path class="dl-trail-glow" d="${roadPathD()}" fill="none" stroke="#FFC928" stroke-width="18" stroke-linecap="round" opacity=".5" filter="url(#dlGlow)"/>
   <path class="dl-trail" d="${roadPathD()}" fill="none" stroke="#FFE28A" stroke-width="4" stroke-linecap="round"/>
-  <path class="dl-chevrons" d="${roadPathD()}" fill="none" stroke="#FFC928" stroke-width="6" stroke-dasharray="2 46" stroke-linecap="round" opacity=".7"/>
+  <path class="dl-chevrons" d="${roadPathD()}" fill="none" stroke="#FFC928" stroke-width="6" stroke-dasharray="2 34" stroke-linecap="round" opacity=".7"/>
   ${truck('truckB')}
   ${truck('truckA')}
 </svg>`;

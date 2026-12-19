@@ -1,7 +1,8 @@
 """
 Gen Innovations - procedural scene art generator.
 
-Renders the background plates used by the scroll story into public/images/:
+Renders the original illustrated plates into art-painted/ (the site now uses
+photographic plates from build_photo_plates.py; these remain as a fallback):
   village-dark.webp   Scene 1 (blackout)   } identical composition and camera,
   village-lit.webp    Scene 5 (lights on)  } only the lighting differs
   delivery-road.webp  Scene 3 aerial road plate (road path shared with JS)
@@ -18,7 +19,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LAYOUT = json.load(open(os.path.join(ROOT, "src", "data", "layout.json")))
-OUT = os.path.join(ROOT, "public", "images")
+OUT = os.path.join(ROOT, "art-painted")  # original illustrated plates (not used by the site)
 os.makedirs(OUT, exist_ok=True)
 
 DW, DH = LAYOUT["design"]["width"], LAYOUT["design"]["height"]
@@ -495,7 +496,7 @@ def delivery():
     cfg = LAYOUT["delivery"]
     A = Aerial(cfg["seed"])
     a = A.ground(fields=True)
-    a = A.roads(a, [cfg["road"]], lamp_every=10_000)
+    a = A.roads(a, [cfg["paintedRoad"]], lamp_every=10_000)
     ex, ey = cfg["villageEdge"][0] * S, cfg["villageEdge"][1] * S
     a, hs = A.houses_along(a, density=0.95, extra_rows=2, cluster=(ex, ey, 420))
     a = a * (1 - 0.5 * hs[..., None])

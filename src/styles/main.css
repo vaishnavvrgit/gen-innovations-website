@@ -166,11 +166,16 @@ a { color: inherit; }
 .chip__icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid rgba(255, 201, 40, 0.6); color: var(--gold); position: relative; }
 .chip__icon::after { content: ''; position: absolute; width: 60%; height: 2px; background: var(--gold); transform: rotate(-45deg); }
 
+/* scene 2: feathered copy of the hands that moves with the scroll */
+.hs-patch {
+  -webkit-mask-image: radial-gradient(circle at var(--hx, 63%) var(--hy, 62%), #000 calc(var(--hr, 120px) * 0.55), transparent var(--hr, 120px));
+  mask-image: radial-gradient(circle at var(--hx, 63%) var(--hy, 62%), #000 calc(var(--hr, 120px) * 0.55), transparent var(--hr, 120px));
+  will-change: transform;
+}
+
 /* figures (scenes 2 & 4) */
 .figure { position: absolute; pointer-events: none; }
 .figure > svg { width: 100%; height: 100%; overflow: visible; }
-.figure--handshake { right: 9vw; bottom: 0; height: min(80vh, 52vw); aspect-ratio: 9 / 8; }
-.figure--generator { right: 6vw; bottom: 3vh; height: min(66vh, 40vw); aspect-ratio: 3 / 2; }
 .sparks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; mix-blend-mode: screen; }
 .dl-svg text, .gn-svg text { font-family: var(--font-display); }
 .beam { mix-blend-mode: screen; }
@@ -298,11 +303,14 @@ a { color: inherit; }
   .stages { right: 10px; gap: 18px; top: calc(var(--nav-h) + 30px); transform: none; }
   .stages__dot { width: 14px; height: 14px; }
   .stages::before { left: 6.5px; }
-  .figure--handshake { right: 50%; transform: translateX(50%); width: 118vw; height: auto; bottom: 30vh; }
-  .figure--generator { right: 50%; transform: translateX(50%); width: 135vw; height: auto; bottom: 34vh; }
   .scroll-hint { display: none; }
-  /* delivery plate keeps its 16:9 frame; JS pans it to follow the trucks */
-  .scene--delivery .scene__media { right: auto; width: calc(100vh * 16 / 9); width: calc(100svh * 16 / 9); }
+  /* photo plates keep their 16:9 frame on tall screens: the delivery camera pans
+     with the trucks (JS); handshake and generator are framed on their subject */
+  .scene--delivery .scene__media,
+  .scene--handshake .scene__media,
+  .scene--install .scene__media { right: auto; width: calc(100vh * 16 / 9); width: calc(100svh * 16 / 9); }
+  .scene--handshake .scene__media { top: -12vh; bottom: auto; height: 100vh; height: 100svh; left: calc(50% - 100vh * 16 / 9 * 0.6); left: calc(50% - 100svh * 16 / 9 * 0.6); }
+  .scene--install .scene__media { left: calc(50% - 100vh * 16 / 9 * 0.74); left: calc(50% - 100svh * 16 / 9 * 0.74); }
 }
 @media (max-height: 560px) and (orientation: landscape) {
   .title { font-size: clamp(1.8rem, 5vw, 2.6rem); }

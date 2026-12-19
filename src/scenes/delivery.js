@@ -21,7 +21,7 @@ export function delivery(scene) {
     const p = road.getPointAtLength(d);
     const q = road.getPointAtLength(Math.min(L, d + 2));
     const a = (Math.atan2(q.y - p.y, q.x - p.x) * 180) / Math.PI;
-    g.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${a}) scale(1.05)`);
+    g.setAttribute('transform', `translate(${p.x} ${p.y}) rotate(${a}) scale(.46)`);
   };
 
   // On portrait screens the plate is wider than the viewport, so the camera
@@ -40,10 +40,10 @@ export function delivery(scene) {
   /** v in [0,1] – trucks progress */
   function render(v) {
     lastV = v;
-    const lead = 0.06 + v * 0.74;          // fraction of the road, slow and steady
-    track(lead - 0.05);
+    const lead = 0.08 + v * 0.72;          // fraction of the road, slow and steady
+    track(lead - 0.03);
     place(trucks[0], lead);
-    place(trucks[1], lead - 0.12);
+    place(trucks[1], lead - 0.07);
     const off = L * (1 - lead);
     trail.style.strokeDashoffset = off;
     glow.style.strokeDashoffset = off;

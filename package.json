@@ -1,12 +1,13 @@
 {
   "name": "gen-innovations",
   "version": "1.0.0",
-  "description": "Gen Innovations – cinematic scroll-driven website",
+  "description": "Gen Innovations \u2013 cinematic scroll-driven website",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "generate:art": "python3 scripts/generate_scenes.py"
+    "generate:art": "python3 scripts/generate_scenes.py",
+    "build:photos": "python3 scripts/build_photo_plates.py photo-sources"
   },
   "keywords": [],
   "author": "",
