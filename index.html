@@ -54,7 +54,7 @@
         <article class="scene scene--village-dark" data-scene="1" aria-labelledby="s1-title">
           <div class="scene__media">
             <img class="scene__img" src="/images/village-dark.webp" srcset="/images/village-dark-sm.webp 1280w, /images/village-dark.webp 2560w" sizes="100vw" alt="Aerial night view of a village during a power cut" fetchpriority="high" />
-            <img class="scene__img s1-lights" src="/images/village-lit.webp" srcset="/images/village-lit-sm.webp 1280w, /images/village-lit.webp 2560w" sizes="100vw" alt="" aria-hidden="true" />
+            <canvas class="scene__img seq seq--power s1-lights" aria-hidden="true"></canvas>
             <svg class="slice-svg s1-flicker" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
           </div>
           <div class="scene__shade"></div>
@@ -124,6 +124,7 @@
           <div class="scene__media">
             <img class="scene__img" src="/images/village-dark.webp" srcset="/images/village-dark-sm.webp 1280w, /images/village-dark.webp 2560w" sizes="100vw" alt="" />
             <img class="scene__img scene__img--lit" src="/images/village-lit.webp" srcset="/images/village-lit-sm.webp 1280w, /images/village-lit.webp 2560w" sizes="100vw" alt="The same village from above, now glowing with warm golden lights" />
+            <canvas class="scene__img seq seq--power s5-power" aria-hidden="true"></canvas>
             <svg class="slice-svg s5-wave" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
               <defs><filter id="waveGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter></defs>
               <circle class="wave wave--glow" cx="1000" cy="520" r="10" fill="none" stroke="#FFC928" stroke-width="40" filter="url(#waveGlow)"/>

@@ -6,6 +6,7 @@ import { nav } from './components/nav.js';
 import { preloadImages } from './components/preload.js';
 import { enquiryForm } from './components/form.js';
 import { stats } from './components/stats.js';
+import { clipFrames, POWER } from './components/frames.js';
 
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -20,6 +21,7 @@ const story = document.getElementById('home');
 
 async function boot() {
   const imgs = [...story.querySelectorAll('img')];
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) imgs.push(...clipFrames(POWER));
   await preloadImages(imgs, (p) => (bar.style.width = `${Math.round(p * 100)}%`));
   const storyApi = createStory(story);
   nav();

@@ -61,7 +61,10 @@ transitions overlap the boundaries. The total scroll length is `window.innerHeig
 The scenes use free Pexels photos, graded into the navy-and-gold night look by
 `scripts/build_photo_plates.py` (credits and rebuild steps: `docs/photo-credits.md`).
 Scenes 1 and 5 are two gradings of **one** aerial photo, so the village, framing and camera
-angle match exactly. Scenes 3 and 4 use the client's own reference shots (`scripts/build_reference_plates.py`).
+angle match exactly. Scenes 1 and 5 play a rendered "power" clip (`public/frames/power/`, 36 frames built by
+`scripts/build_light_frames.py`): the scroll scrubs it so the houses light up one by one from the
+village centre, and the opening plays it lights-on then lights-off.
+Scenes 3 and 4 use the client's own reference shots (`scripts/build_reference_plates.py`).
 The trucks, trail, spanner, rings, sparks and light spread are animated on top.
 
 To use your own photos, replace the files in `public/images/` (keep the names, 16:9,
