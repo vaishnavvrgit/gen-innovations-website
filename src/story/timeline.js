@@ -47,6 +47,25 @@ export function createStory(section) {
         },
       });
       scenes.forEach((s, i) => s.build(tl, i * SCENE_SPAN));
+
+      // A single generator motif evolves through the story instead of resetting at each beat.
+      const object = stage.querySelector('.story-object');
+      const halo = object.querySelector('.story-object__halo');
+      const generator = object.querySelector('.story-object__generator');
+      const orbits = object.querySelectorAll('.story-object__orbit');
+      const caption = object.querySelector('.story-object__caption');
+      const sparks = object.querySelectorAll('.story-object__spark');
+      tl.set(object, { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 0.34, rotation: -18 }, 0.2);
+      tl.fromTo(halo, { scale: 0.2, opacity: 0.25 }, { scale: 1.2, opacity: 0.8, duration: 1.25 }, 0.2);
+      tl.to(object, { xPercent: 92, yPercent: 8, scale: 0.62, rotation: 0, duration: 1.45 }, 1.45);
+      tl.to(orbits, { autoAlpha: 1, duration: 0.25, stagger: 0.1 }, 2.15);
+      tl.to(object, { xPercent: 155, yPercent: 32, scale: 0.78, rotation: 12, duration: 1.7 }, 3.55);
+      tl.to(object, { xPercent: 48, yPercent: 54, scale: 1.04, rotation: 0, duration: 1.65 }, 5.55);
+      tl.to(generator, { scale: 1.08, transformOrigin: '50% 55%', duration: 0.7, yoyo: true, repeat: 1 }, 6.65);
+      tl.to(sparks, { autoAlpha: 1, scale: 1.5, stagger: 0.08, duration: 0.45 }, 6.8);
+      tl.to(object, { xPercent: 4, yPercent: 4, scale: 0.42, rotation: -8, duration: 1.55 }, 8.05);
+      tl.to(halo, { scale: 3.4, opacity: 0, duration: 1.1 }, 8.55);
+      tl.to(caption, { autoAlpha: 0, duration: 0.35 }, 8.9);
       tl.to(hint, { autoAlpha: 0, y: 20, duration: 0.3 }, 0.05);
       tl.to({}, { duration: END_HOLD }, scenes.length * SCENE_SPAN);
 

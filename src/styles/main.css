@@ -375,3 +375,26 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
+
+
+/* Evolving generator motif: a continuous foreground object connects all story beats. */
+.story-object{position:absolute;z-index:12;left:50%;top:49%;width:clamp(210px,25vw,390px);aspect-ratio:1.18;transform:translate(-50%,-50%);pointer-events:none;opacity:0;visibility:hidden;filter:drop-shadow(0 24px 38px rgba(0,0,0,.48));will-change:transform,opacity}
+.story-object__halo{position:absolute;inset:7%;border-radius:50%;background:radial-gradient(circle,rgba(255,201,40,.28),rgba(255,201,40,.08) 42%,transparent 72%);filter:blur(12px)}
+.story-object__generator{position:absolute;inset:8% 0 13%;width:100%;height:82%;overflow:visible}
+.generator__base{fill:#07172d;stroke:#ffe28a;stroke-width:2}
+.generator__body{fill:#102f50;stroke:#ffe28a;stroke-width:2.5}
+.generator__top{fill:#1d466b;stroke:#ffe28a;stroke-width:2}
+.generator__panel{fill:#06182d;stroke:#8da8c1;stroke-width:2}
+.generator__screen{fill:#06101f;stroke:#ffc928;stroke-width:1.5}
+.generator__wave{fill:none;stroke:#ffc928;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.generator__dial{fill:#ffc928;stroke:#fff1bd;stroke-width:2}
+.generator__vent{fill:none;stroke:#8da8c1;stroke-width:5;stroke-linecap:round}
+.generator__bolt{fill:#ffc928}.generator__leg{fill:none;stroke:#ffe28a;stroke-width:5}
+.story-object__orbit{position:absolute;inset:-4%;border:1px solid rgba(255,220,120,.65);border-radius:50%;opacity:0}
+.story-object__orbit--one{transform:rotateX(68deg) rotate(18deg);box-shadow:0 0 24px rgba(255,201,40,.22)}
+.story-object__orbit--two{inset:3% -9%;transform:rotateY(65deg) rotate(-24deg);border-style:dashed}
+.story-object__spark{position:absolute;width:9px;height:9px;border-radius:50%;background:#fff1bd;box-shadow:0 0 18px 6px #ffc928;opacity:0}
+.story-object__spark--a{left:12%;top:28%}.story-object__spark--b{right:8%;top:42%}.story-object__spark--c{left:52%;bottom:5%}
+.story-object__caption{position:absolute;left:50%;bottom:-5%;transform:translateX(-50%);white-space:nowrap;font:800 .62rem/1 var(--font-body);letter-spacing:.34em;color:#ffe28a;text-shadow:0 0 16px #ffc928}
+@media(max-width:640px){.story-object{width:clamp(190px,58vw,280px);top:38%;left:52%}.story-object__caption{font-size:.5rem;letter-spacing:.2em}.scene__copy{z-index:13}}
+.story--static .story-object{display:none}
