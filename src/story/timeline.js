@@ -53,11 +53,12 @@ export function createStory(section) {
       const st = ScrollTrigger.create({
         trigger: section,
         start: 'top top',
-        // ~1.3 viewport heights of scrolling per scene feels unhurried but not slow
-        end: () => `+=${Math.round(window.innerHeight * 6.5)}`,
+        // Give each story beat enough scroll distance to feel cinematic. Keep a slightly
+        // shorter journey on compact screens so the pinned sequence remains usable.
+        end: () => `+=${Math.round(window.innerHeight * (window.innerWidth < 700 ? 6.5 : 8))}`,
         pin: stage,
         pinSpacing: true,
-        scrub: 0.9,
+        scrub: 0.75,
         anticipatePin: 1,
         invalidateOnRefresh: true,
         animation: tl,
