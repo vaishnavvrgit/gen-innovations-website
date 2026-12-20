@@ -276,7 +276,7 @@ export function createStory(section) {
         end: () => `+=${Math.round(window.innerHeight * (window.innerWidth < 700 ? 5.5 : 6.5))}`,
         pin: stage,
         pinSpacing: true,
-        scrub: 0.75,
+        scrub: 1.15,
         anticipatePin: 1,
         invalidateOnRefresh: true,
         animation: tl,
