@@ -379,3 +379,15 @@ html:not(.js-story) .story__stage { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
+
+
+/* Native page scrolling: story beats occupy real document space. */
+html.js-native-story .story__stage { display: none !important; }
+html.js-native-story .story__static { display: grid; gap: clamp(56px, 9vw, 120px); padding: calc(var(--nav-h) + 56px) var(--pad-x) clamp(72px, 10vw, 130px); }
+html.js-native-story .story__static li { min-height: min(68vh, 720px); grid-template-columns: minmax(0, 1.08fr) minmax(280px, .92fr); gap: clamp(28px, 6vw, 88px); align-items: center; max-width: 1380px; width: 100%; margin-inline: auto; }
+html.js-native-story .story__static li:nth-child(even) img { order: 2; }
+html.js-native-story .story__static img { aspect-ratio: 16 / 10; border-radius: 22px; box-shadow: 0 28px 80px rgba(0,0,0,.32); }
+html.js-native-story .story__static li > div { max-width: 560px; }
+html.js-native-story .story__static li:nth-child(even) > div { order: 1; }
+html.js-native-story .story__static li .eyebrow { color: var(--gold); }
+@media (max-width: 760px) { html.js-native-story .story__static { gap: 64px; padding-top: calc(var(--nav-h) + 32px); } html.js-native-story .story__static li { min-height: 0; grid-template-columns: 1fr; gap: 22px; } html.js-native-story .story__static li:nth-child(even) img, html.js-native-story .story__static li:nth-child(even) > div { order: initial; } }
