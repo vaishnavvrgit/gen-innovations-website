@@ -273,7 +273,7 @@ export function createStory(section) {
       const st = ScrollTrigger.create({
         trigger: section,
         start: 'top top',
-        end: () => `+=${Math.round(window.innerHeight * (window.innerWidth < 700 ? 7.5 : 9))}`,
+        end: () => `+=${Math.round(window.innerHeight * (window.innerWidth < 700 ? 5.5 : 6.5))}`,
         pin: stage,
         pinSpacing: true,
         scrub: 0.75,
