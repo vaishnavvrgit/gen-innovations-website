@@ -59,11 +59,13 @@ scripts/make_logo.py       turns the supplied logo into transparent white / navy
 
 ### Timeline tuning
 
-Each section pins for `HOLD[i]` viewport heights (now 0.4–0.72) (`src/story/timeline.js`, ×0.85 on portrait
+Each section pins for `HOLD[i]` viewport heights (0.3–0.5) (`src/story/timeline.js`, ×0.85 on portrait
 screens) – raise a value to give that section's animation more scroll. One master timeline is
 measured in scroll pixels from the pins' start and end, so the travelling objects stay in step
 with the sections; it is rebuilt on every ScrollTrigger refresh (resize, rotation). `scrub: 1`
-adds smoothing.
+adds smoothing. Each section's own moment (lights going out, cards dropping, the crew at work,
+the lights returning, copy rising) is a separate "beat" timeline that plays by itself in real
+time when the section arrives and plays backwards when you scroll back above it.
 
 ### Scene photography
 

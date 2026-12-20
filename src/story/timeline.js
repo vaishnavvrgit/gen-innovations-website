@@ -33,8 +33,8 @@ const PHOTO = layout.handshake.photo;
 const HAND = layout.handshake.hand;
 const GEN = IN.generator;
 const GEN_W = 764;                                   // natural width of hero-generator.png
-// how long each section holds still while its animation plays (in viewport heights)
-const HOLD = [0.4, 0.72, 0.45, 0.65, 0.55];
+// how long each section holds still (in viewport heights); its own animation plays by itself
+const HOLD = [0.3, 0.5, 0.35, 0.45, 0.4];
 
 export function createStory(story) {
   const acts = [...story.querySelectorAll('.act')];
@@ -150,7 +150,7 @@ export function createStory(story) {
       toggleClass: { targets: story, className: 'is-in' },
     });
 
-    let master;
+    let master, beats = [];
     function build() {
       const progress = master ? master.scrollTrigger?.progress : 0;
       if (master) { master.scrollTrigger?.kill(); master.kill(); }
@@ -162,88 +162,117 @@ export function createStory(story) {
       const span = (a, b) => Math.max(1, b - a);
       const tl = gsap.timeline({ paused: true, defaults: { ease: 'none' } });
       const ft = (t, from, to, at, dur) => tl.fromTo(t, from, { ...to, duration: dur, immediateRender: false }, at);
-      const rise = (i, at, dur) => ft(copyParts(i), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, stagger: dur * 0.12, ease: 'power3.out' }, at, dur * 0.6);
-      const steps = (i, ats) => $$(i, '.act__steps li').forEach((li, k) => ft(li, { '--on': 0 }, { '--on': 1 }, ats[k], (E[i] - S[i]) * 0.06));
+
+      /* ---- scrubbed by the scroll: the travelling objects and the camera ---- */
 
       /* 1 · Blackout */
       const h0 = (a) => hold(0, a);
-      ft(L1, { scroll: 1 }, { scroll: 0, ease: 'power1.inOut', onUpdate: draw1 }, h0(0.02), span(h0(0.02), h0(0.85)));
       ft(village1, { scale: 1 }, { scale: 1.3, ease: 'power1.in' }, h0(0), span(h0(0), move(0, 0.6)));
-      ft(hint, { autoAlpha: 1 }, { autoAlpha: 0 }, h0(0), span(h0(0), h0(0.25)));
-      ft(spark, { autoAlpha: 0, scale: 0, ...pt('village') }, { autoAlpha: 1, scale: 1, ...pt('village'), ease: 'back.out(3)' }, h0(0.72), span(h0(0.72), h0(1)));
+      ft(spark, { autoAlpha: 0, scale: 0, ...pt('village') }, { autoAlpha: 1, scale: 1, ...pt('village'), ease: 'back.out(3)' }, h0(0.5), span(h0(0.5), h0(1)));
       // the spark falls out of the village into the next section, onto the handshake
       ft(spark, { ...pt('village') }, { ...pt('hand'), ease: 'power1.inOut' }, move(0, 0), span(move(0, 0), move(0, 1)));
-      rise(1, move(0, 0.45), span(move(0, 0.45), move(0, 1)));
 
       /* 2 · Consult */
       const h1 = (a) => hold(1, a);
       const T1 = (a, b) => [h1(a), span(h1(a), h1(b))];
-      ft(spark, { scale: 1, autoAlpha: 1 }, { scale: 4, autoAlpha: 0 }, ...T1(0, 0.12));
-      rings.forEach((r) => { r.setAttribute('cx', HAND[0]); r.setAttribute('cy', HAND[1]); });
-      ft(rings, { attr: { r: 20 }, opacity: 0.9 }, { attr: { r: 260 }, opacity: 0, stagger: (E[1] - S[1]) * 0.06, ease: 'power1.out' }, ...T1(0.02, 0.2));
-      ft(photo, { scale: 1 }, { scale: 1.2, transformOrigin: `${(HAND[0] / PHOTO[0]) * 100}% ${(HAND[1] / PHOTO[1]) * 100}%`, ease: 'power1.inOut' }, ...T1(0, 0.4));
-      steps(1, [h1(0.08), h1(0.22), h1(0.5)]);
-      ft(photoBox, { scale: 1, xPercent: 0, yPercent: 0, autoAlpha: 1, filter: 'blur(0px)' },
-        { scale: 0.55, xPercent: () => (G.portrait ? 0 : -20), yPercent: () => (G.portrait ? -30 : -18), autoAlpha: 0, filter: 'blur(6px)', ease: 'power2.in' }, ...T1(0.36, 0.56));
-      ft(cards, { autoAlpha: 0, y: () => -G.H * 0.7, rotation: (i) => [-14, 6, 12][i] },
-        { autoAlpha: 1, y: 0, rotation: 0, stagger: (E[1] - S[1]) * 0.04, ease: 'back.out(1.3)' }, ...T1(0.38, 0.56));
-      ft(cards[1], { '--pick': 0 }, { '--pick': 1 }, ...T1(0.58, 0.63));
-      ft([cards[0], cards[2]], { y: 0, autoAlpha: 1, rotation: 0 }, { y: () => G.H * 0.35, autoAlpha: 0, rotation: (i) => (i ? 18 : -18), ease: 'power2.in' }, ...T1(0.64, 0.76));
-      ft(bigTitle, { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1, ease: 'power2.out' }, ...T1(0.6, 0.75));
-      ft(cards[1], { scale: 1, autoAlpha: 1 }, { scale: 1.5, autoAlpha: 0, ease: 'power2.in' }, ...T1(0.68, 0.78));
-      ft(gen, { autoAlpha: 0, ...box('studio') }, { autoAlpha: 1, ...box('studio') }, ...T1(0.68, 0.69));
-      ft(outline, { strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, ease: 'power1.inOut' }, ...T1(0.68, 0.82));
-      ft(genImg, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'power2.out' }, ...T1(0.74, 0.9));
-      ft(outline, { opacity: 1 }, { opacity: 0 }, ...T1(0.92, 1));
+      ft(spark, { scale: 1, autoAlpha: 1 }, { scale: 4, autoAlpha: 0 }, ...T1(0, 0.2));
+      ft(gen, { ...box('studio') }, { ...box('studio') }, ...T1(0, 0.01));
       // the generator falls into the next section and is loaded onto the lead truck
       ft(gen, { ...box('studio') }, { ...box('cargo'), ease: 'power2.inOut' }, move(1, 0.05), span(move(1, 0.05), move(1, 0.95)));
       ft(gen, { autoAlpha: 1 }, { autoAlpha: 0 }, move(1, 0.9), span(move(1, 0.9), move(1, 1)));
       ft(spark, { autoAlpha: 0, scale: 0, ...pt('cargoCentre') }, { autoAlpha: 1, scale: 4, ...pt('cargoCentre') }, move(1, 0.92), span(move(1, 0.92), move(1, 1)));
-      rise(2, move(1, 0.45), span(move(1, 0.45), move(1, 1)));
 
       /* 3 · Delivery */
       const h2 = (a) => hold(2, a);
-      ft(spark, { autoAlpha: 1, scale: 4 }, { autoAlpha: 0, scale: 6 }, h2(0), span(h2(0), h2(0.15)));
+      ft(spark, { autoAlpha: 1, scale: 4 }, { autoAlpha: 0, scale: 6 }, h2(0), span(h2(0), h2(0.25)));
       const drive = { v: 0 };
       ft(drive, { v: 0 }, { v: 1, onUpdate: () => roadSet.render(drive.v) }, move(1, 0.6), span(move(1, 0.6), move(2, 0.3)));
       // the generator is lifted off the truck and carried down onto its plinth
       ft(gen, { autoAlpha: 0, ...box('cargo') }, { autoAlpha: 1, ...box('cargo') }, move(2, 0), span(move(2, 0), move(2, 0.1)));
       ft(gen, { ...box('cargo') }, { ...box('plinth'), ease: 'power2.inOut' }, move(2, 0.05), span(move(2, 0.05), move(2, 1)));
-      rise(3, move(2, 0.45), span(move(2, 0.45), move(2, 1)));
+      ft(siteImg, { opacity: 0 }, { opacity: 1, ease: 'power1.inOut' }, move(2, 0.75), span(move(2, 0.75), move(2, 1)));
 
       /* 4 · Installation */
       const h3 = (a) => hold(3, a);
       const T3 = (a, b) => [h3(a), span(h3(a), h3(b))];
-      ft(spark, { autoAlpha: 0, scale: 0, ...pt('landing') }, { autoAlpha: 1, scale: 5, ...pt('landing') }, ...T3(0, 0.05));
-      ft(spark, { autoAlpha: 1 }, { autoAlpha: 0 }, ...T3(0.05, 0.12));
-      ft(siteImg, { opacity: 0 }, { opacity: 1, ease: 'power1.inOut' }, ...T3(0, 0.14));
-      ft(siteSet.q('.in-spanner'), { autoAlpha: 0 }, { autoAlpha: 1 }, ...T3(0.06, 0.14));
-      ft(gen, { autoAlpha: 1 }, { autoAlpha: 0 }, ...T3(0.15, 0.2));
-      ft(siteSet.q('.in-cables path'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, stagger: (E[3] - S[3]) * 0.02, ease: 'power1.inOut' }, ...T3(0.15, 0.35));
-      const work = { v: 0 }, weld = { t: 0 };
-      ft(work, { v: 0 }, { v: 1, onUpdate: () => siteSet.turn(work.v) }, ...T3(0.08, 0.95));
-      ft(weld, { t: 0 }, { t: 1, onUpdate: () => siteSet.sparks(weld.t) }, ...T3(0.3, 0.75));
-      ft(siteSet.q('.in-sweep'), { x: 150 }, { x: 1150, ease: 'power1.inOut' }, ...T3(0.2, 0.55));
-      ft(siteSet.q('.in-rings'), { autoAlpha: 0 }, { autoAlpha: 1 }, ...T3(0.18, 0.3));
-      ft(siteSet.q('.ring-a'), { rotation: 0 }, { rotation: 540, transformOrigin: '50% 50%' }, move(2, 0.5), span(move(2, 0.5), move(3, 0.5)));
-      ft(siteSet.q('.ring-b'), { rotation: 0 }, { rotation: -540, transformOrigin: '50% 50%' }, move(2, 0.5), span(move(2, 0.5), move(3, 0.5)));
-      ft(siteSet.q('.in-live'), { autoAlpha: 0 }, { autoAlpha: 1 }, ...T3(0.62, 0.72));
-      ft(siteSet.q('.in-rim'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'power1.inOut' }, ...T3(0.62, 0.78));
-      ft(siteImg, { filter: 'brightness(0.82) saturate(0.9)' }, { filter: 'brightness(1.12) saturate(1.08)' }, ...T3(0.62, 0.75));
-      ft(status, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, ease: 'power3.out' }, ...T3(0.7, 0.8));
-      steps(3, [h3(0.12), h3(0.32), h3(0.55), h3(0.72)]);
+      ft(spark, { autoAlpha: 0, scale: 0, ...pt('landing') }, { autoAlpha: 1, scale: 5, ...pt('landing') }, ...T3(0, 0.06));
+      ft(spark, { autoAlpha: 1 }, { autoAlpha: 0 }, ...T3(0.06, 0.18));
+      ft(gen, { autoAlpha: 1 }, { autoAlpha: 0 }, ...T3(0.02, 0.12));
       // its energy falls into the last section, onto the village
-      ft(spark, { autoAlpha: 0, scale: 0, ...pt('panel') }, { autoAlpha: 1, scale: 1.4, ...pt('panel') }, ...T3(0.85, 0.95));
+      ft(spark, { autoAlpha: 0, scale: 0, ...pt('panel') }, { autoAlpha: 1, scale: 1.4, ...pt('panel') }, ...T3(0.8, 0.95));
       ft(spark, { ...pt('panel') }, { ...pt('village'), ease: 'power1.inOut' }, move(3, 0), span(move(3, 0), move(3, 1)));
       ft(village5, { scale: 1.3 }, { scale: 1, ease: 'power2.out' }, move(3, 0.3), span(move(3, 0.3), hold(4, 0.85)));
 
       /* 5 · Power on */
-      const h4 = (a) => hold(4, a);
-      const T4 = (a, b) => [h4(a), span(h4(a), h4(b))];
-      ft(spark, { scale: 1.4, autoAlpha: 1 }, { scale: 6, autoAlpha: 0 }, ...T4(0, 0.12));
-      ft(L5, { p: 0 }, { p: 1, onUpdate: draw5 }, ...T4(0.02, 0.7));
-      ft(waves, { attr: { r: 10 }, opacity: 0.95 }, { attr: { r: () => Math.hypot(G.W, G.H) }, opacity: 0, stagger: (E[4] - S[4]) * 0.06, ease: 'power1.in' }, ...T4(0.02, 0.7));
-      rise(4, h4(0.5), span(h4(0.5), h4(0.85)));
+      ft(spark, { scale: 1.4, autoAlpha: 1 }, { scale: 6, autoAlpha: 0 }, hold(4, 0), span(hold(4, 0), hold(4, 0.2)));
+
+      /* ---- played by themselves: each section's own moment runs in real time once
+         the section arrives, and runs backwards when you scroll back above it ---- */
+      beats.forEach(({ b, st }) => { st.kill(); b.kill(); });
+      beats = [];
+      const beat = (i, start, fill) => {
+        const b = gsap.timeline({ paused: true, defaults: { ease: 'power2.out' } });
+        fill((t, from, to, at, dur) => b.fromTo(t, from, { ...to, duration: dur, immediateRender: false }, at));
+        const st = ScrollTrigger.create({ trigger: acts[i], start, onEnter: () => b.play(), onLeaveBack: () => b.reverse() });
+        const past = st.scroll() > st.start;
+        b.progress(1).progress(past ? 1 : 0).pause();
+        beats.push({ b, st });
+      };
+      const riseIn = (go, i, at = 0) => go(copyParts(i), { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, stagger: 0.1, ease: 'power3.out' }, at, 0.8);
+      const tick = (go, i, ats) => $$(i, '.act__steps li').forEach((li, k) => go(li, { '--on': 0 }, { '--on': 1 }, ats[k], 0.3));
+
+      // 1 · the lights die back house by house as soon as you start scrolling
+      beat(0, S[0] + 8, (go) => {
+        go(L1, { scroll: 1 }, { scroll: 0, ease: 'power1.inOut', onUpdate: draw1 }, 0, 1.6);
+        go(hint, { autoAlpha: 1 }, { autoAlpha: 0 }, 0, 0.3);
+      });
+      [1, 2, 3].forEach((i) => beat(i, 'top 45%', (go) => riseIn(go, i)));
+
+      // 2 · handshake, options drop in, the right one is picked, it becomes the generator
+      rings.forEach((r) => { r.setAttribute('cx', HAND[0]); r.setAttribute('cy', HAND[1]); });
+      const pushOrigin = `${(HAND[0] / PHOTO[0]) * 100}% ${(HAND[1] / PHOTO[1]) * 100}%`;
+      beat(1, 'top 12%', (go) => {
+        go(rings, { attr: { r: 20 }, opacity: 0.9 }, { attr: { r: 260 }, opacity: 0, stagger: 0.22, ease: 'power1.out' }, 0, 1.1);
+        go(photo, { scale: 1 }, { scale: 1.2, transformOrigin: pushOrigin, ease: 'power1.inOut' }, 0, 1.3);
+        tick(go, 1, [0.3, 0.8, 1.9]);
+        go(photoBox, { scale: 1, xPercent: 0, yPercent: 0, autoAlpha: 1, filter: 'blur(0px)' },
+          { scale: 0.55, xPercent: () => (G.portrait ? 0 : -20), yPercent: () => (G.portrait ? -30 : -18), autoAlpha: 0, filter: 'blur(6px)', ease: 'power2.in' }, 1.1, 0.6);
+        go(cards, { autoAlpha: 0, y: () => -G.H * 0.7, rotation: (k) => [-14, 6, 12][k] },
+          { autoAlpha: 1, y: 0, rotation: 0, stagger: 0.1, ease: 'back.out(1.3)' }, 1.2, 0.6);
+        go(cards[1], { '--pick': 0 }, { '--pick': 1 }, 2.0, 0.25);
+        go([cards[0], cards[2]], { y: 0, autoAlpha: 1, rotation: 0 }, { y: () => G.H * 0.35, autoAlpha: 0, rotation: (k) => (k ? 18 : -18), ease: 'power2.in' }, 2.3, 0.45);
+        go(bigTitle, { autoAlpha: 0, scale: 0.9 }, { autoAlpha: 1, scale: 1 }, 2.2, 0.6);
+        go(cards[1], { scale: 1, autoAlpha: 1 }, { scale: 1.5, autoAlpha: 0, ease: 'power2.in' }, 2.5, 0.4);
+        go(gen, { autoAlpha: 0 }, { autoAlpha: 1, ease: 'none' }, 2.5, 0.05);
+        go(outline, { strokeDashoffset: 1, opacity: 1 }, { strokeDashoffset: 0, ease: 'power1.inOut' }, 2.5, 0.7);
+        go(genImg, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)' }, 2.7, 0.7);
+        go(outline, { opacity: 1 }, { opacity: 0 }, 3.4, 0.4);
+      });
+
+      // 4 · the crew connects it, the spanner turns, sparks fly, and it comes alive
+      beat(3, 'top 12%', (go) => {
+        const work = { v: 0 }, weld = { t: 0 };
+        go(siteSet.q('.in-spanner'), { autoAlpha: 0 }, { autoAlpha: 1 }, 0, 0.3);
+        go(siteSet.q('.in-cables path'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, stagger: 0.08, ease: 'power1.inOut' }, 0.1, 0.8);
+        go(work, { v: 0 }, { v: 1, ease: 'none', onUpdate: () => siteSet.turn(work.v) }, 0.2, 2.8);
+        go(weld, { t: 0 }, { t: 1, ease: 'none', onUpdate: () => siteSet.sparks(weld.t) }, 0.7, 1.6);
+        go(siteSet.q('.in-sweep'), { x: 150 }, { x: 1150, ease: 'power1.inOut' }, 0.5, 1.2);
+        go(siteSet.q('.in-rings'), { autoAlpha: 0 }, { autoAlpha: 1 }, 0.3, 0.3);
+        go(siteSet.q('.ring-a'), { rotation: 0 }, { rotation: 360, transformOrigin: '50% 50%', ease: 'none' }, 0.3, 3.2);
+        go(siteSet.q('.ring-b'), { rotation: 0 }, { rotation: -360, transformOrigin: '50% 50%', ease: 'none' }, 0.3, 3.2);
+        tick(go, 3, [0.3, 0.9, 1.6, 2.3]);
+        go(siteSet.q('.in-live'), { autoAlpha: 0 }, { autoAlpha: 1 }, 2.1, 0.4);
+        go(siteSet.q('.in-rim'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, ease: 'power1.inOut' }, 2.1, 0.6);
+        go(siteImg, { filter: 'brightness(0.82) saturate(0.9)' }, { filter: 'brightness(1.12) saturate(1.08)' }, 2.1, 0.5);
+        go(status, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, ease: 'power3.out' }, 2.4, 0.4);
+      });
+
+      // 5 · the lights return house by house, then the brand and the enquiry
+      beat(4, 'top 12%', (go) => {
+        go(L5, { p: 0 }, { p: 1, ease: 'power1.inOut', onUpdate: draw5 }, 0, 2.2);
+        go(waves, { attr: { r: 10 }, opacity: 0.95 }, { attr: { r: () => Math.hypot(G.W, G.H) }, opacity: 0, stagger: 0.3, ease: 'power1.in' }, 0, 2);
+        riseIn(go, 4, 1.1);
+      });
       tl.set({}, {}, E[4] - T0);
 
       master = tl;
@@ -268,6 +297,7 @@ export function createStory(story) {
     return () => {
       ScrollTrigger.removeEventListener('refresh', build);
       master?.scrollTrigger?.kill(); master?.kill();
+      beats.forEach(({ b, st }) => { st.kill(); b.kill(); });
       pins.forEach((p) => p.kill()); inRange.kill();
     };
   });
