@@ -34,7 +34,7 @@ const HAND = layout.handshake.hand;
 const GEN = IN.generator;
 const GEN_W = 764;                                   // natural width of hero-generator.png
 // how long each section holds still while its animation plays (in viewport heights)
-const HOLD = [0.55, 1.05, 0.65, 0.95, 0.85];
+const HOLD = [0.4, 0.72, 0.45, 0.65, 0.55];
 
 export function createStory(story) {
   const acts = [...story.querySelectorAll('.act')];

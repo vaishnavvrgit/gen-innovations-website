@@ -59,7 +59,7 @@ scripts/make_logo.py       turns the supplied logo into transparent white / navy
 
 ### Timeline tuning
 
-Each section pins for `HOLD[i]` viewport heights (`src/story/timeline.js`, ×0.85 on portrait
+Each section pins for `HOLD[i]` viewport heights (now 0.4–0.72) (`src/story/timeline.js`, ×0.85 on portrait
 screens) – raise a value to give that section's animation more scroll. One master timeline is
 measured in scroll pixels from the pins' start and end, so the travelling objects stay in step
 with the sections; it is rebuilt on every ScrollTrigger refresh (resize, rotation). `scrub: 1`
