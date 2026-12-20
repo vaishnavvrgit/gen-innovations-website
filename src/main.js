@@ -20,7 +20,7 @@ const bar = document.getElementById('loaderBar');
 const story = document.getElementById('home');
 
 async function boot() {
-  const imgs = [...story.querySelectorAll('.story__stage img')];
+  const imgs = [...story.querySelectorAll('.act img')];
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) imgs.push(...clipFrames(POWER));
   await preloadImages(imgs, (p) => (bar.style.width = `${Math.round(p * 100)}%`));
   const storyApi = createStory(story);

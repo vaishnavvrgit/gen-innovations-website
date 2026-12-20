@@ -60,7 +60,7 @@ def main():
         if k == N - 1:
             on[:] = 1
         m = np.kron(on, np.ones((CELL, CELL), dtype=np.float32))[:H, :W]
-        m = blur(m, 10)[..., None]
+        m = blur(m, 26)[..., None]  # soft, so a single house never reads as a square
         frame = np.clip(dark + diff * m, 0, 255).astype(np.uint8)
         im = Image.fromarray(frame)
         for d, size in SIZES.items():

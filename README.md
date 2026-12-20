@@ -1,9 +1,12 @@
 # Gen Innovations – Cinematic Scroll-Driven Website
 
-One pinned, full-screen film (GSAP + ScrollTrigger). It is a single continuous composition,
-not a set of slides: the same layers (village, handshake window, spec cards, delivery road,
-installation site, a cut-out of the real Gen Innovations generator, a golden energy spark and
-beam) are moved in and out by the scroll, and everything reverses when you scroll back up.
+Five real page sections (GSAP + ScrollTrigger), in the style of a scroll-story product site.
+The page scrolls normally from one section to the next; each section pins for a moment while
+its own content animates in (steps tick, cards drop, trucks drive, cables connect). Two
+travelling objects sit in a fixed layer above the sections and cross the boundaries between
+them: the golden spark (village → handshake, panel → village) and a cut-out of the real Gen
+Innovations generator (spec card → truck → installation plinth). Everything reverses when you
+scroll back up.
 
 1. **Blackout** – the lit village goes dark house by house while the camera dives in; the last light becomes a golden spark
 2. **Consult & plan** – the spark opens the dealer and customer handshake; three generator options drop in, the right one is picked and turns into the generator (product reveal behind a large "The right power" title)
@@ -12,7 +15,7 @@ beam) are moved in and out by the scroll, and everything reverses when you scrol
 5. **Power on** – its energy runs as a beam to the village, the camera pulls back and the lights return house by house; brand lockup and enquiry call to action
 
 A glowing golden energy line and the stage indicators on the right show (and jump to) the current stage.
-Visitors with reduced motion (or no JavaScript) get the story as five stacked steps instead.
+Visitors with reduced motion (or no JavaScript) get the same five sections, unpinned and fully shown.
 
 ## Run locally
 
@@ -37,9 +40,9 @@ connect the form to a service (Formspree, a serverless function, etc.) in `src/c
 ## Project structure
 
 ```
-index.html                 page structure (nav, story stage, content sections)
+index.html                 page structure (nav, five story sections, travelling actors, content sections)
 src/main.js                boot: preload images, build story, nav, form
-src/story/timeline.js      the film: one pinned, scrubbed master timeline + layout measuring
+src/story/timeline.js      section pins, the travelling spark/generator and the scrubbed master timeline
 src/story/rigs.js          the delivery road and installation site overlays (trucks, spanner, sparks, cables)
 src/story/helpers.js       shared helpers (coordinate mapping)
 src/art/*.js               inline SVG overlays (pulse, trail, spanner, rings)
@@ -56,9 +59,11 @@ scripts/make_logo.py       turns the supplied logo into transparent white / navy
 
 ### Timeline tuning
 
-Each scene occupies 2 units of timeline time (`SCENE_SPAN` in `src/story/timeline.js`);
-transitions overlap the boundaries. The total scroll length is `window.innerHeight * 6.5`
-– raise it for a slower story, lower it for a faster one. `scrub: 0.9` adds smoothing.
+Each section pins for `HOLD[i]` viewport heights (`src/story/timeline.js`, ×0.85 on portrait
+screens) – raise a value to give that section's animation more scroll. One master timeline is
+measured in scroll pixels from the pins' start and end, so the travelling objects stay in step
+with the sections; it is rebuilt on every ScrollTrigger refresh (resize, rotation). `scrub: 1`
+adds smoothing.
 
 ### Scene photography
 

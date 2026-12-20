@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Gen Innovations | Power That Keeps Life Moving</title>
-  <meta name="claude:search" content="A cinematic scroll-driven website for a generator company. Scrolling plays one continuous film: village lights die back to a single golden spark, the spark opens a dealer and customer handshake, the right generator is chosen and revealed, loaded onto a delivery truck, landed and commissioned on site, and its energy relights the village. Navy and gold corporate design with a glowing energy line and stage indicators." />
+  <meta name="claude:search" content="A cinematic scroll-driven website for a generator company. Scrolling moves through five real sections while a golden spark and the generator travel from one section into the next: village lights die back to a single golden spark, the spark opens a dealer and customer handshake, the right generator is chosen and revealed, loaded onto a delivery truck, landed and commissioned on site, and its energy relights the village. Navy and gold corporate design with a glowing energy line and stage indicators." />
   <meta name="description" content="Gen Innovations: generator sales, commercial generator solutions, delivery, installation and power backup services." />
   <meta name="theme-color" content="#061A36" />
   <link rel="icon" type="image/png" href="/brand/favicon.png" />
@@ -47,103 +47,111 @@
 
   <main>
     <!-- ================= CINEMATIC STORY ================= -->
-    <section class="story" id="home" aria-label="The Gen Innovations story">
-      <div class="story__stage" id="stage">
-        <!-- One continuous composition. Every layer below lives for the whole story;
-             the master timeline (src/story/film.js) moves them in and out with the scroll. -->
-        <div class="film" role="img" aria-label="A village loses power at night. A Gen Innovations dealer meets the customer, the right generator is chosen, delivered by truck, installed and commissioned, and the village lights come back on.">
-          <div class="film__studio"><span class="film__floor"></span><span class="film__horizon"></span></div>
-
-          <div class="film__village">
-            <img class="film__fill" src="/images/village-dark.webp" srcset="/images/village-dark-sm.webp 1280w, /images/village-dark.webp 2560w" sizes="100vw" alt="" fetchpriority="high" />
-            <canvas class="film__fill film__lights"></canvas>
-          </div>
-
-          <p class="film__bigtitle" aria-hidden="true"><span>The right</span><span>power</span></p>
-
-          <figure class="film__window film__handshake">
-            <img class="film__photo" src="/images/handshake-photo.webp" alt="" />
-            <svg class="film__pulse" viewBox="0 0 800 450" preserveAspectRatio="none" aria-hidden="true">
-              <defs><filter id="pulseGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter></defs>
-              <g class="pulse-rings"><circle r="30" /><circle r="30" /><circle r="30" /></g>
-              <circle class="pulse-core" r="16" filter="url(#pulseGlow)" />
-            </svg>
-          </figure>
-
-          <div class="film__cards" aria-hidden="true">
-            <div class="spec-card"><span class="spec-card__kva">15<small>kVA</small></span><span class="spec-card__use">Homes &amp; shops</span><span class="spec-card__bar"><i style="--w:28%"></i></span></div>
-            <div class="spec-card spec-card--pick"><span class="spec-card__tag">Recommended</span><span class="spec-card__kva">62.5<small>kVA</small></span><span class="spec-card__use">Community supply</span><span class="spec-card__bar"><i style="--w:64%"></i></span></div>
-            <div class="spec-card"><span class="spec-card__kva">125<small>kVA</small></span><span class="spec-card__use">Industry &amp; hospitals</span><span class="spec-card__bar"><i style="--w:92%"></i></span></div>
-          </div>
-
-          <div class="film__band ref-band ref-band--delivery film__road">
-            <img class="ref-band__img" src="/images/delivery-band.webp" alt="" />
-            <img class="ref-band__pre" src="/images/truck-a.png" alt="" />
-            <img class="ref-band__pre" src="/images/truck-b.png" alt="" />
-          </div>
-
-          <div class="film__band ref-band ref-band--install film__site">
-            <img class="ref-band__img" src="/images/install-band.webp" alt="" />
-            <canvas class="sparks"></canvas>
-          </div>
-
-          <div class="film__gen">
-            <img class="film__gen-img" src="/images/hero-generator.png" alt="" />
-            <span class="film__gen-live"></span>
-            <svg class="film__gen-outline" viewBox="0 0 764 376" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M3 15 L203 3 L363 6 L658 8 L670 27 L758 47 L760 370 L3 372 Z" pathLength="1" />
-            </svg>
-          </div>
-
-          <svg class="film__fx" aria-hidden="true">
-            <defs><filter id="fxGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter></defs>
-            <path class="fx-beam fx-beam--glow" pathLength="1" filter="url(#fxGlow)" />
-            <path class="fx-beam" pathLength="1" />
-            <circle class="fx-wave fx-wave--glow" r="10" filter="url(#fxGlow)" />
-            <circle class="fx-wave" r="10" />
-          </svg>
-          <span class="film__spark"></span>
-
-          <div class="film__status" aria-hidden="true"><i></i><span><strong>Commissioned</strong> 230 V · 50 Hz · load ready</span></div>
+    <!-- The story: five real page sections that scroll like the rest of the site.
+         Each one holds still for a moment while its own animation plays, then scrolls on.
+         The golden spark and the generator live in the fixed .actors layer and travel
+         from one section into the next (src/story/timeline.js). -->
+    <div class="story" id="home">
+      <section class="act act--blackout" data-act="1" aria-labelledby="a1-title">
+        <div class="act__village">
+          <img class="act__fill" src="/images/village-dark.webp" srcset="/images/village-dark-sm.webp 1280w, /images/village-dark.webp 2560w" sizes="100vw" alt="Aerial night view of a village during a power cut" fetchpriority="high" />
+          <canvas class="act__fill act__lights" aria-hidden="true"></canvas>
         </div>
-        <div class="film__shade"></div>
-        <div class="film__shade film__shade--top"></div>
-
-        <!-- copy for each beat of the story -->
-        <div class="scene__copy film-copy" data-act="1">
+        <div class="act__shade"></div>
+        <div class="act__copy">
           <p class="eyebrow">Gen Innovations</p>
-          <h1 class="title"><span class="line">Power that</span> <span class="line gold">keeps life moving</span></h1>
+          <h1 id="a1-title" class="title"><span class="line">Power that</span> <span class="line gold">keeps life moving</span></h1>
           <p class="lede">Reliable generator solutions for communities, homes and businesses.</p>
-          <a href="#" class="btn btn--gold" data-goto="1">Start the journey <span aria-hidden="true">→</span></a>
+          <a href="#consult" class="btn btn--gold" data-goto="1">Start the journey <span aria-hidden="true">→</span></a>
         </div>
-        <div class="scene__copy film-copy" data-act="2">
+        <div class="scroll-hint" aria-hidden="true"><span class="scroll-hint__mouse"></span>Scroll to see the journey</div>
+      </section>
+
+      <section class="act act--studio act--consult" id="consult" data-act="2" aria-labelledby="a2-title">
+        <p class="act__bigtitle" aria-hidden="true"><span>The right</span><span>power</span></p>
+        <figure class="consult__photo">
+          <img class="consult__img" src="/images/handshake-photo.webp" alt="A Gen Innovations dealer shakes hands with a customer in front of a generator" />
+          <svg class="consult__pulse" viewBox="0 0 800 450" preserveAspectRatio="none" aria-hidden="true">
+            <g class="pulse-rings"><circle r="30" /><circle r="30" /><circle r="30" /></g>
+          </svg>
+        </figure>
+        <div class="consult__cards" aria-label="Generator options">
+          <div class="spec-card"><span class="spec-card__kva">15<small>kVA</small></span><span class="spec-card__use">Homes &amp; shops</span><span class="spec-card__bar"><i style="--w:28%"></i></span></div>
+          <div class="spec-card spec-card--pick"><span class="spec-card__tag">Recommended</span><span class="spec-card__kva">62.5<small>kVA</small></span><span class="spec-card__use">Community supply</span><span class="spec-card__bar"><i style="--w:64%"></i></span></div>
+          <div class="spec-card"><span class="spec-card__kva">125<small>kVA</small></span><span class="spec-card__use">Industry &amp; hospitals</span><span class="spec-card__bar"><i style="--w:92%"></i></span></div>
+        </div>
+        <div class="act__copy act__copy--side">
           <p class="eyebrow"><span class="eyebrow__num">02</span> Consult &amp; plan</p>
-          <h2 class="title"><span class="line">Consult</span> <span class="line gold">&amp; plan</span></h2>
+          <h2 id="a2-title" class="title"><span class="line">Consult</span> <span class="line gold">&amp; plan</span></h2>
           <p class="lede">Our dealers understand your needs and recommend the right generator solution.</p>
+          <ol class="act__steps">
+            <li><i></i>Understand your power needs</li>
+            <li><i></i>Survey the site and load</li>
+            <li><i></i>Recommend the right kVA</li>
+          </ol>
         </div>
-        <div class="scene__copy film-copy film-copy--top" data-act="3">
+      </section>
+
+      <section class="act act--studio act--delivery" data-act="3" aria-labelledby="a3-title">
+        <div class="ref-band ref-band--delivery act__road">
+          <img class="ref-band__img" src="/images/delivery-band.webp" alt="Two Gen Innovations delivery trucks leave the depot" />
+          <img class="ref-band__pre" src="/images/truck-a.png" alt="" />
+          <img class="ref-band__pre" src="/images/truck-b.png" alt="" />
+        </div>
+        <div class="act__copy act__copy--top">
           <p class="eyebrow"><span class="eyebrow__num">03</span> Delivery</p>
-          <h2 class="title"><span class="line">Safe</span> <span class="line gold">delivery</span></h2>
+          <h2 id="a3-title" class="title"><span class="line">Safe</span> <span class="line gold">delivery</span></h2>
           <p class="lede">We deliver the generator to your location, on time and with care.</p>
+          <ul class="act__facts"><li>Tracked convoy</li><li>Insured transit</li><li>On-time handover</li></ul>
         </div>
-        <div class="scene__copy film-copy film-copy--top" data-act="4">
+      </section>
+
+      <section class="act act--studio act--install" data-act="4" aria-labelledby="a4-title">
+        <div class="ref-band ref-band--install act__site">
+          <img class="ref-band__img" src="/images/install-band.webp" alt="Two Gen Innovations technicians install and wire a commercial generator" />
+          <canvas class="sparks" aria-hidden="true"></canvas>
+        </div>
+        <div class="act__copy act__copy--top">
           <p class="eyebrow"><span class="eyebrow__num">04</span> Installation</p>
-          <h2 class="title"><span class="line">Expert</span> <span class="line gold">installation</span></h2>
+          <h2 id="a4-title" class="title"><span class="line">Expert</span> <span class="line gold">installation</span></h2>
           <p class="lede">Our trained technicians install, connect and commission your generator for reliable performance.</p>
+          <ol class="act__steps act__steps--row">
+            <li><i></i>Positioned</li><li><i></i>Cabled</li><li><i></i>Tested</li><li><i></i>Commissioned</li>
+          </ol>
         </div>
-        <div class="scene__copy film-copy film-copy--end" data-act="5">
-          <img class="film-copy__mark" src="/brand/logo-mark-gold.png" alt="" />
+        <div class="install__status" aria-hidden="true"><i></i><span><strong>Commissioned</strong> 230 V · 50 Hz · load ready</span></div>
+      </section>
+
+      <section class="act act--power" data-act="5" aria-labelledby="a5-title">
+        <div class="act__village">
+          <img class="act__fill" src="/images/village-lit.webp" srcset="/images/village-lit-sm.webp 1280w, /images/village-lit.webp 2560w" sizes="100vw" alt="The same village from above, glowing with light again" />
+          <canvas class="act__fill act__lights" aria-hidden="true"></canvas>
+          <svg class="act__waves" aria-hidden="true">
+            <defs><filter id="waveGlow" filterUnits="userSpaceOnUse" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter></defs>
+            <circle class="wave wave--glow" r="10" filter="url(#waveGlow)" /><circle class="wave" r="10" />
+          </svg>
+        </div>
+        <div class="act__shade"></div>
+        <div class="act__copy">
+          <img class="act__mark" src="/brand/logo-mark-gold.png" alt="" />
           <p class="eyebrow"><span class="eyebrow__num">05</span> Power on</p>
-          <h2 class="title"><span class="line">A brighter,</span> <span class="line gold">stronger village</span></h2>
+          <h2 id="a5-title" class="title"><span class="line">A brighter,</span> <span class="line gold">stronger village</span></h2>
           <p class="lede">With a reliable Gen Innovations generator, the village comes back to life: brighter, safer and always connected.</p>
-          <div class="film-copy__ctas">
+          <div class="act__ctas">
             <a href="#enquire" class="btn btn--gold">Enquire now <span aria-hidden="true">→</span></a>
             <a href="#generators" class="btn btn--line">Explore generators</a>
           </div>
         </div>
+      </section>
 
-        <!-- golden energy line connecting the scenes -->
-        <div class="energy" aria-hidden="true">
+      <!-- travelling objects: they cross the section boundaries -->
+      <div class="actors" aria-hidden="true">
+        <div class="actor-gen">
+          <img class="actor-gen__img" src="/images/hero-generator.png" alt="" />
+          <svg class="actor-gen__outline" viewBox="0 0 764 376" preserveAspectRatio="none"><path d="M3 15 L203 3 L363 6 L658 8 L670 27 L758 47 L760 370 L3 372 Z" pathLength="1" /></svg>
+        </div>
+        <span class="actor-spark"></span>
+        <div class="energy">
           <svg class="energy__svg" viewBox="0 0 120 1000" preserveAspectRatio="none">
             <path class="energy__track" d="" />
             <path class="energy__glow" d="" />
@@ -152,27 +160,16 @@
           <span class="energy__head"></span>
           <span class="energy__node"></span><span class="energy__node"></span><span class="energy__node"></span><span class="energy__node"></span><span class="energy__node"></span>
         </div>
-
-        <!-- story stage indicators -->
-        <ol class="stages" aria-label="Story progress">
-          <li><button data-goto="0"><span class="stages__dot"></span><span class="stages__label">Power outage</span></button></li>
-          <li><button data-goto="1"><span class="stages__dot"></span><span class="stages__label">Consult &amp; plan</span></button></li>
-          <li><button data-goto="2"><span class="stages__dot"></span><span class="stages__label">Delivery</span></button></li>
-          <li><button data-goto="3"><span class="stages__dot"></span><span class="stages__label">Installation</span></button></li>
-          <li><button data-goto="4"><span class="stages__dot"></span><span class="stages__label">Power on</span></button></li>
-        </ol>
-
-        <div class="scroll-hint" aria-hidden="true"><span class="scroll-hint__mouse"></span>Scroll to see the journey</div>
-        <div class="story__progress" aria-hidden="true"><span></span></div>
+        <div class="story__progress"><span></span></div>
       </div>
-      <ol class="story__static" aria-label="The Gen Innovations story">
-        <li><img src="/images/village-dark-sm.webp" alt="Aerial night view of a village during a power cut" loading="lazy" /><div><p class="eyebrow"><span class="eyebrow__num">01</span> Power outage</p><h2 class="title">Power that keeps life moving</h2><p class="lede">Reliable generator solutions for communities, homes and businesses.</p></div></li>
-        <li><img src="/images/handshake-photo.webp" alt="A Gen Innovations dealer shakes hands with a customer in front of a generator" loading="lazy" /><div><p class="eyebrow"><span class="eyebrow__num">02</span> Consult &amp; plan</p><h2 class="title">Consult &amp; plan</h2><p class="lede">Our dealers understand your needs and recommend the right generator solution.</p></div></li>
-        <li><img src="/images/delivery-band.webp" alt="Two Gen Innovations delivery trucks leave the depot" loading="lazy" /><div><p class="eyebrow"><span class="eyebrow__num">03</span> Delivery</p><h2 class="title">Safe delivery</h2><p class="lede">We deliver the generator to your location, on time and with care.</p></div></li>
-        <li><img src="/images/install-band.webp" alt="Two Gen Innovations technicians install a commercial generator" loading="lazy" /><div><p class="eyebrow"><span class="eyebrow__num">04</span> Installation</p><h2 class="title">Expert installation</h2><p class="lede">Our trained technicians install, connect and commission your generator for reliable performance.</p></div></li>
-        <li><img src="/images/village-lit-sm.webp" alt="The same village from above, glowing with light again" loading="lazy" /><div><p class="eyebrow"><span class="eyebrow__num">05</span> Power on</p><h2 class="title">A brighter, stronger village</h2><p class="lede">With a reliable Gen Innovations generator, the village comes back to life.</p><a href="#enquire" class="btn btn--gold">Enquire now <span aria-hidden="true">→</span></a></div></li>
+      <ol class="stages" aria-label="Story progress">
+        <li><button data-goto="0"><span class="stages__dot"></span><span class="stages__label">Power outage</span></button></li>
+        <li><button data-goto="1"><span class="stages__dot"></span><span class="stages__label">Consult &amp; plan</span></button></li>
+        <li><button data-goto="2"><span class="stages__dot"></span><span class="stages__label">Delivery</span></button></li>
+        <li><button data-goto="3"><span class="stages__dot"></span><span class="stages__label">Installation</span></button></li>
+        <li><button data-goto="4"><span class="stages__dot"></span><span class="stages__label">Power on</span></button></li>
       </ol>
-    </section>
+    </div>
 
     <!-- ================= GENERATORS ================= -->
     <section class="section" id="generators">
