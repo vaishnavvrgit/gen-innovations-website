@@ -1,15 +1,18 @@
 # Gen Innovations – Cinematic Scroll-Driven Website
 
-A single pinned, full-screen story (GSAP + ScrollTrigger) that travels through five
-scenes as you scroll, and reverses naturally when you scroll back up:
+One pinned, full-screen film (GSAP + ScrollTrigger). It is a single continuous composition,
+not a set of slides: the same layers (village, handshake window, spec cards, delivery road,
+installation site, a cut-out of the real Gen Innovations generator, a golden energy spark and
+beam) are moved in and out by the scroll, and everything reverses when you scroll back up.
 
-1. **Village power cut** – top-down aerial village: a few lights are still on, they flicker and cut out, then a slow drone push-in in darkness
-2. **Consult & plan** – the real Gen Innovations dealers; their clasped hands bob with the scroll, golden pulse rings
-3. **Safe delivery** – the client's reference shot: both branded trucks drive towards the camera with the scroll, golden energy trail along the road
-4. **Expert installation** – the client's reference shot: the kneeling technician's spanner turns with the scroll, sparks at the control panel, golden light sweep, two counter-rotating rings
-5. **Lights on** – the *same* village plate and camera; golden light spreads out from the village square
+1. **Blackout** – the lit village goes dark house by house while the camera dives in; the last light becomes a golden spark
+2. **Consult & plan** – the spark opens the dealer and customer handshake; three generator options drop in, the right one is picked and turns into the generator (product reveal behind a large "The right power" title)
+3. **Safe delivery** – the generator is loaded onto the lead truck and the convoy drives towards the camera on the client's road shot, with a golden trail
+4. **Installation** – the generator is craned onto its plinth in the client's site shot, the technicians appear, cables connect, the spanner turns, sparks fly, and it comes alive (rim light, panel glow, "Commissioned" status)
+5. **Power on** – its energy runs as a beam to the village, the camera pulls back and the lights return house by house; brand lockup and enquiry call to action
 
-A glowing golden energy line links the scenes, and stage indicators on the right show (and jump to) the current stage.
+A glowing golden energy line and the stage indicators on the right show (and jump to) the current stage.
+Visitors with reduced motion (or no JavaScript) get the story as five stacked steps instead.
 
 ## Run locally
 
@@ -36,9 +39,9 @@ connect the form to a service (Formspree, a serverless function, etc.) in `src/c
 ```
 index.html                 page structure (nav, story stage, content sections)
 src/main.js                boot: preload images, build story, nav, form
-src/story/timeline.js      master pinned + scrubbed timeline, reduced-motion fallback
-src/story/helpers.js       shared helpers (copy reveals, coordinate mapping)
-src/scenes/*.js            one module per scene: villageDark, handshake, delivery, install, villageLit
+src/story/timeline.js      the film: one pinned, scrubbed master timeline + layout measuring
+src/story/rigs.js          the delivery road and installation site overlays (trucks, spanner, sparks, cables)
+src/story/helpers.js       shared helpers (coordinate mapping)
 src/art/*.js               inline SVG overlays (pulse, trail, spanner, rings)
 src/components/*.js        energy line, stage indicators, navigation, preloader, form, stats
 src/styles/main.css        all styling + responsive + reduced-motion rules
@@ -47,6 +50,7 @@ public/images/*.webp       graded photo plates (desktop 2560px + "-sm" 1280px fo
 public/brand/*.png         logo variants generated from the supplied logo
 scripts/build_photo_plates.py  crops + grades the Pexels photos into the scene plates
 scripts/generate_scenes.py procedural illustrated plates (previous version, optional)
+scripts/build_hero_generator.py  cuts the generator out of the installation shot (hero object)
 scripts/make_logo.py       turns the supplied logo into transparent white / navy / gold PNGs
 ```
 
