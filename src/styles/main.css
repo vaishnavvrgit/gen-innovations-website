@@ -384,3 +384,98 @@ a { color: inherit; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
 }
 
+
+/* =========================================================================
+   White theme
+   Light page, navy text, gold accents. The two village sections stay as night
+   photographs (the blackout and the lights coming back are the story), so they
+   keep light text over their dark shade.
+   ========================================================================= */
+:root {
+  --paper: #ffffff;
+  --paper-2: #f3f6fa;
+  --line: rgba(6, 26, 54, 0.1);
+  --ink: #061a36;
+  --ink-dim: rgba(6, 26, 54, 0.7);
+  --gold-ink: #b88a00;            /* gold for text on white (readable contrast) */
+}
+body { background: var(--paper); color: var(--ink); }
+.gold { color: var(--gold-ink); }
+.loader { background: var(--paper); }
+.loader__bar { background: var(--line); }
+
+/* navigation */
+.nav { background: rgba(255, 255, 255, 0.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 1px 0 var(--line); color: var(--ink); }
+.nav.is-solid { background: rgba(255, 255, 255, 0.9); box-shadow: 0 1px 0 var(--line), 0 8px 30px rgba(6, 26, 54, 0.06); }
+.nav__menu a:hover,
+.nav__menu a.is-active { color: var(--gold-ink); }
+@media (max-width: 1080px) {
+  .nav__toggle { background: var(--paper-2); border-color: var(--line); }
+  .nav__toggle span { background: var(--ink); }
+  .nav__menu, .nav.is-open { background: rgba(255, 255, 255, 0.98); }
+  .nav__menu a { border-bottom-color: var(--line); }
+}
+
+/* story: the three studio sections become light */
+.act { background: var(--paper-2); }
+.act--studio { background: radial-gradient(120% 90% at 60% 38%, #ffffff 0%, #f6f8fb 45%, #e9eef5 100%); }
+.act--studio::before { background: radial-gradient(60% 90% at 60% 0%, rgba(255, 201, 40, 0.16), rgba(255, 201, 40, 0) 70%), linear-gradient(180deg, rgba(233, 238, 245, 0) 0%, rgba(220, 228, 238, 0.9) 100%); }
+.act--studio::after { box-shadow: 0 0 14px rgba(255, 201, 40, 0.3); }
+.act--delivery { background: linear-gradient(180deg, #ffffff 0%, #eef2f8 70%, #f7f9fc 100%); }
+.act--install { background: radial-gradient(110% 80% at 30% 30%, #ffffff 0%, #f1f4f9 60%, #e6ecf4 100%); }
+.act--studio .title { text-shadow: none; }
+.act--studio .title .gold { color: var(--gold-ink); text-shadow: none; }
+.act--studio .eyebrow { color: var(--ink); }
+.act--studio .eyebrow__num { color: var(--gold-ink); }
+.act--studio .eyebrow::after { box-shadow: none; }
+.act__bigtitle { color: rgba(255, 201, 40, 0.12); -webkit-text-stroke-color: rgba(184, 138, 0, 0.35); }
+.act__facts li { background: #ffffff; color: var(--ink); border-color: rgba(184, 138, 0, 0.45); box-shadow: 0 6px 18px rgba(6, 26, 54, 0.06); }
+.act__steps i::after { border-color: var(--ink); }
+.consult__photo { box-shadow: 0 30px 70px rgba(6, 26, 54, 0.22), 0 0 0 1px rgba(184, 138, 0, 0.3); }
+.spec-card { background: linear-gradient(160deg, #ffffff, #f4f7fb); border-color: var(--line); box-shadow: 0 24px 50px rgba(6, 26, 54, 0.14); }
+.spec-card--pick { border-color: rgba(255, 201, 40, calc(0.2 + var(--pick) * 0.8)); box-shadow: 0 24px 50px rgba(6, 26, 54, 0.14), 0 0 calc(var(--pick) * 40px) rgba(255, 201, 40, calc(var(--pick) * 0.45)); }
+.spec-card__kva { color: var(--ink); }
+.spec-card__kva small { color: var(--gold-ink); }
+.spec-card__bar { background: var(--line); }
+.install__status { background: rgba(255, 255, 255, 0.9); color: var(--ink-dim); box-shadow: 0 10px 30px rgba(6, 26, 54, 0.1); }
+.install__status strong { color: var(--ink); }
+.actor-gen { filter: drop-shadow(0 26px 34px rgba(6, 26, 54, 0.35)); }
+
+/* the two night-photo sections keep light text */
+.act--blackout, .act--power { --ink-dim: rgba(255, 255, 255, 0.78); color: #fff; }
+.act--blackout .gold, .act--power .gold { color: var(--gold); }
+
+/* fixed story furniture sits over both light and dark sections */
+.energy__track { stroke: rgba(6, 26, 54, 0.25); }
+.energy__node { background: #fff; }
+.stages { padding: 14px 16px 14px 12px; border-radius: 18px; background: rgba(255, 255, 255, 0.86); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 10px 30px rgba(6, 26, 54, 0.12); }
+.stages::before { left: 21px; top: 20px; bottom: 20px; background: var(--line); }
+.stages button { color: var(--ink-dim); }
+.stages__dot { background: #fff; border-color: rgba(6, 26, 54, 0.35); }
+.stages li.is-active .stages__label { color: var(--ink); }
+.story__progress { background: var(--line); }
+
+/* content sections */
+.section { background: var(--paper); }
+.section--alt { background: var(--paper-2); }
+.section--enquire { background: radial-gradient(ellipse at 80% 20%, rgba(255, 201, 40, 0.14), transparent 50%), var(--paper-2); }
+.card { background: #fff; border-color: var(--line); box-shadow: 0 14px 40px rgba(6, 26, 54, 0.06); }
+.card:hover { background: #fff; border-color: rgba(255, 201, 40, 0.7); box-shadow: 0 24px 50px rgba(6, 26, 54, 0.1); }
+.card__tag { background: rgba(255, 201, 40, 0.18); color: #7a5b00; }
+.card--featured { border-color: rgba(255, 201, 40, 0.8); box-shadow: 0 30px 80px -30px rgba(184, 138, 0, 0.4); }
+.steps li { background: #fff; border-color: var(--line); box-shadow: 0 8px 24px rgba(6, 26, 54, 0.05); }
+.steps li::before { color: var(--gold-ink); }
+.stat { background: linear-gradient(90deg, rgba(255, 201, 40, 0.14), transparent); }
+.stat strong { color: var(--gold-ink); }
+.form { background: #fff; border-color: var(--line); box-shadow: 0 20px 60px rgba(6, 26, 54, 0.08); }
+.form input,
+.form select,
+.form textarea { background: var(--paper-2); border-color: rgba(6, 26, 54, 0.14); color: var(--ink); }
+.form__status { color: var(--gold-ink); }
+.footer { background: var(--paper-2); border-top-color: var(--line); }
+.footer .nav__brand { color: var(--ink); }
+
+@media (max-aspect-ratio: 4/5), (max-width: 640px) {
+  .stages { padding: 10px 8px; }
+  .stages::before { left: 14.5px; top: 16px; bottom: 16px; }
+}
